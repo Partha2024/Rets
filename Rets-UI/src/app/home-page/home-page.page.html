@@ -99,13 +99,13 @@
             </ion-text>
           </ion-label>
           <ion-icon
-            [id]="'open-action-sheet' + i"
+            [id]="'open-sessions-option' + i"
             name="ellipsis-vertical"
             class="more-icon relative right-[-5px] top-[-5px] text-[20px]"
             (click)="$event.stopPropagation()"
           ></ion-icon>
           <ion-action-sheet
-            [trigger]="'open-action-sheet' + i"
+            [trigger]="'open-sessions-option' + i"
             [buttons]="getActionSheetDeleteButton()"
             (didDismiss)="deleteActionHandler($event, session.sessionId)"
             id="delteSplit"

@@ -28,15 +28,15 @@
       <!-- All Splits Dropdown Content-->
       <ion-list class="relative top-[-15px]">
         <ion-list *ngIf="splits.length > 0; else noSplits" class="">
-          <ion-card *ngFor="let split of splits; let i = index" class="ripple-parent p-5 py-4 m-4">
+          <ion-card *ngFor="let split of splits; let i = index" class="ripple-parent p-5 py-5 m-4 rounded-2xl">
             <div class="split-card-header">
               <ion-label>
-                <h1>{{ split.splitName }}</h1>
-                <p>{{ split.exerciseIds.length }} exercises</p>
+                <h1 class="text-[#fafafa]">{{ split.splitName }}</h1>
+                <p class="!text-[#a8a8a8]">{{ split.exerciseIds.length }} exercises</p>
               </ion-label>
-              <ion-icon [id]="'open-action-sheet' + i" name="ellipsis-vertical" class="more-icon"></ion-icon>
+              <ion-icon [id]="'open-split-options' + i" name="ellipsis-vertical" class="more-icon"></ion-icon>
               <ion-action-sheet
-                [trigger]="'open-action-sheet' + i"
+                [trigger]="'open-split-options' + i"
                 [buttons]="getActionSheetButtons(split.splitId)"
                 (didDismiss)="editActionHandler($event, split.splitId)"
                 id="delteSplit"
@@ -47,7 +47,7 @@
                 (didDismiss)="handleDeleteClick($event, split.splitId)"
               ></ion-alert>
             </div>
-            <ion-button class="mt-4" expand="block" color="primary" (click)="handleStartWorkoutClick(split.splitId)">
+            <ion-button class="mt-4 !font-medium" expand="block" color="primary" (click)="handleStartWorkoutClick(split.splitId)">
               Start
             </ion-button>
           </ion-card>

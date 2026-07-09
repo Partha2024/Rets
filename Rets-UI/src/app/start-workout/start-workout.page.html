@@ -12,7 +12,9 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+<div *ngIf="isLoading" class="h-full flex items-center justify-center">
+  <ion-spinner id="start-workout-loading" *ngIf="isLoading" name="crescent"></ion-spinner>
+</div>
 <ion-content [fullscreen]="true" *ngIf="!isLoading">
   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
     <ion-refresher-content></ion-refresher-content>
@@ -23,7 +25,8 @@
       <!-- Card Header -->
       <ion-card-header class="p-0">
         <ion-item lines="none" class="p-0">
-          <ion-thumbnail slot="start" class="circle-thumb">
+          <ion-thumbnail slot="start" class="circle-thumb" [id]="'open-workout-details-' + exercise.exerciseId" 
+          (click)="logClick(exercise.exerciseId)">
             <img [src]="'./assets/exercises/' + exercise.exerciseImage" alt="" />
           </ion-thumbnail>
           <ion-label class="ml-3">
@@ -104,15 +107,30 @@
           Add Set
         </ion-button>
       </ion-card-content>
+      <ion-modal [trigger]="'open-workout-details-' + exercise.exerciseId">
+        <ng-template>
+          <ion-content>
+            <ion-toolbar class="">
+              <ion-title>{{ exercise.exerciseName }}</ion-title>
+              <!-- <ion-buttons slot="start">
+                <ion-button color="light" (click)="modal.dismiss()">Close</ion-button>
+              </ion-buttons> -->
+            </ion-toolbar>
+            <div id="workout-gif" class="flex justify-center items-center m-[30px]">
+              <img class="rounded-xl" [src]="'./assets/exercisesGif/' + exercise.exerciseId + '.gif' " alt="{{ exercise.exerciseName }}" width="300" height="200">
+            </div>
+          </ion-content>
+        </ng-template>
+      </ion-modal>
     </ion-card>
 
     <!-- Add Exercise and Discard Workout Buttons -->
     <div class="flex justify-evenly items-center mb-4">
       <!-- add exercise button -->
-      <ion-button id="open-modal" expand="block" size="small" class="m-y h-[45px] w-[170px] text-base font-semibold" fill="outline">
+      <ion-button id="add-exercise-modal" expand="block" size="small" class="m-y h-[45px] w-[170px] text-base font-semibold" fill="outline">
         <ion-icon class="mr-2" name="add-outline"></ion-icon> Add Exercise
       </ion-button>
-      <ion-modal trigger="open-modal" (willDismiss)="onWillDismiss($event)">
+      <ion-modal trigger="add-exercise-modal" (willDismiss)="onWillDismiss($event)">
         <ng-template>
           <ion-header>
             <ion-toolbar>

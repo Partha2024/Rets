@@ -659,4 +659,8 @@ export class StartWorkoutPage implements OnInit {
       this.cdr.detectChanges();
     }, 0);
   }
+
+  logClick(exerciseId: string) {
+    console.log(exerciseId);
+  }
 }

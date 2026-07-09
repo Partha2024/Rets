@@ -292,8 +292,6 @@ export class WorkoutSessionDetailsPage implements OnInit {
     session.exerciseLogs.forEach((log: ExerciseLog, index: number) => {
       const exerciseId = log.exerciseId?.toString() || 'unknown';
       const exerciseInfo = this.exerciseLookup.get(exerciseId);
-      console.log('exerciseId:', exerciseId, 'found:', exerciseInfo, 'muscleGroup:', exerciseInfo?.muscleGroup, 'primaryMuscle:', exerciseInfo?.primaryMuscle);
-
 
       if (!groupMap.has(exerciseId)) {
         groupMap.set(exerciseId, {
