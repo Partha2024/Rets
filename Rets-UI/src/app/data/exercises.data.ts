@@ -162,8 +162,8 @@ export const exercises: Exercise[] = [
   },
   {
     exerciseId: '17',
-    exerciseName: 'Incline Dumbbell Bench Press',
-    exerciseImage: 'incline_dumbbell_press.png',
+    exerciseName: 'One Arm Tricep Pushdown',
+    exerciseImage: 'one_arm_tricep_pushdown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
     primaryMuscle: 'Upper Chest (Pectoralis Major)',
@@ -306,7 +306,7 @@ export const exercises: Exercise[] = [
   },
   {
     exerciseId: '33',
-    exerciseName: 'Prechure Curl',
+    exerciseName: 'Preacher Curl',
     exerciseImage: 'prechure_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
@@ -351,12 +351,12 @@ export const exercises: Exercise[] = [
   },
   {
     exerciseId: '38',
-    exerciseName: 'Dumbbell Lunges',
-    exerciseImage: 'dumbbell-lunge.png',
-    exerciseType: 'Weighted Reps',
+    exerciseName: 'Bodyweight Lunges',
+    exerciseImage: 'bodyweight-lunge.png',
+    exerciseType: 'Bodyweight Reps',
     muscleGroup: 'Legs',
     primaryMuscle: 'Quads (Quadriceps)',
-    weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
+    weightCalculationType:  WeightCalculationType.REPS_ONLY,
   },
   {
     exerciseId: '39',

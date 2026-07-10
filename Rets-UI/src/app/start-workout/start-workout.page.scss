@@ -25,3 +25,15 @@ ion-modal::part(backdrop) {
   background: rgba(209, 213, 219);
   opacity: 1;
 }
+
+.callout-card {
+  margin: 16px 16px;
+  border: 2px solid var(--ion-color-warning);
+  background: linear-gradient(
+      140deg,
+      var(--details-hero-grad-start) 10%,
+      var(--details-hero-grad-mid) 55%,
+      var(--details-hero-grad-end)
+    );
+  border-radius: 18px;
+}

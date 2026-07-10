@@ -1,34 +1,24 @@
-import {
-  Component,
-  OnInit,
-  ViewChild,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Input,
-} from '@angular/core';
-import {
-  NavController,
-  ToastController,
-  RefresherCustomEvent,
-  LoadingController,
-  AlertController,
-  Platform,
-  IonRouterOutlet,
-} from '@ionic/angular';
+import { Component, OnInit, AfterViewInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, Input, ElementRef } from '@angular/core';
+import { NavController, ToastController, RefresherCustomEvent, LoadingController, AlertController, Platform, IonRouterOutlet } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { SplitExercise, SplitService } from '../services/split.service';
-import {
-  WorkoutService,
-  lastWorkoutSession,
-} from '../services/workoutSession.service';
+import { WorkoutService, lastWorkoutSession } from '../services/workoutSession.service';
 import { IonModal, ModalController } from '@ionic/angular';
 import { ReplaceExerciseModal } from './components/replace-exercise.component';
 import type { OverlayEventDetail } from '@ionic/core';
-
+import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip } from 'chart.js';
+import { workoutSession } from '../services/workoutSession.service';
 import { exercises, Exercise } from '../data/exercises.data';
 
 type ExerciseWithOrder = Exercise & { sortOrder: number };
+Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip );
+
+interface ExerciseSessionPoint {
+  session: workoutSession;
+  volume: number;
+  maxWeight: number;
+}
 
 @Component({
   selector: 'app-start-workout',
@@ -40,6 +30,7 @@ type ExerciseWithOrder = Exercise & { sortOrder: number };
 
 export class StartWorkoutPage implements OnInit {
   @ViewChild(IonModal) modal!: IonModal;
+  
 
   setInputs: {
     [exerciseId: string]: {
@@ -60,6 +51,12 @@ export class StartWorkoutPage implements OnInit {
 
   exercises: Exercise[] = exercises;
   isLoading: boolean = false;
+
+  private chart?: Chart;
+  @ViewChild('volumeCanvas', { static: false }) volumeCanvas!: ElementRef;
+  private workoutSessionsData: workoutSession[] = [];
+  private viewInitialized = false;
+  data: ExerciseSessionPoint[] = [];
 
   constructor(
     private navCtrl: NavController,
@@ -267,6 +264,10 @@ export class StartWorkoutPage implements OnInit {
           error: (err) => {
             console.error('Failed to fetch last session:', err);
           },
+        });
+
+        this.workoutService.getWorkoutSessions().subscribe(value => {
+          this.workoutSessionsData = value;
         });
       }
     });
@@ -660,7 +661,131 @@ export class StartWorkoutPage implements OnInit {
     }, 0);
   }
 
+  highestSetVolume: number = 0;
+  prWeight: number = 0;
+  prReps: number = 0;
+
   logClick(exerciseId: string) {
-    console.log(exerciseId);
+    // console.log(`Exercise ID clicked: ${exerciseId}`);
+    this.viewInitialized = true;
+
+    if (!this.workoutSessionsData || !this.workoutSessionsData.length) {
+      return;
+    }
+
+    const allSetsForExercise: any[] = [];
+    
+    this.workoutSessionsData.forEach(session => {
+      if (session.exerciseLogs) {
+        const logs = session.exerciseLogs.filter((log: any) => log.exerciseId === exerciseId);
+        allSetsForExercise.push(...logs);
+      }
+    });
+
+    if (allSetsForExercise.length === 0) {
+      // console.log(`No sets found for exercise ${exerciseId}`);
+      this.prWeight = 0;
+      this.prReps = 0;
+      return;
+    }
+
+    const bestSet = allSetsForExercise.reduce((maxSet, currentSet) => {
+      const currentVolume = currentSet.weight * currentSet.reps;
+      const maxVolume = maxSet.weight * maxSet.reps;
+      return currentVolume > maxVolume ? currentSet : maxSet;
+    });
+
+    this.prWeight = bestSet.weight;
+    this.prReps = bestSet.reps;
+    this.highestSetVolume = bestSet.weight * bestSet.reps;
+    this.data = this.getExerciseSessionData(exerciseId);   
   }
+
+  onModalOpen(exerciseId: string) {    
+    this.data = this.getExerciseSessionData(exerciseId);
+    if (this.data && this.data.length > 0) {
+      this.initChart();
+    }
+  }
+
+  private initChart(): void {
+    if (!this.volumeCanvas || !this.volumeCanvas.nativeElement) {
+      console.error("Initialization aborted: canvas target reference missing from DOM.");
+      return;
+    }
+
+    if (this.chart) {
+      this.chart.destroy();
+    }
+    
+    this.chart = new Chart(this.volumeCanvas.nativeElement, {
+      type: 'line',
+      data: {
+        labels: this.data.map(d => this.formatLabel(d.session)),
+        datasets: [
+          {
+            label: 'Volume',
+            data: this.data.map(d => d.volume),
+            borderColor: '#3880ff',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true,
+            backgroundColor: 'rgba(56,128,255,0.15)',
+            pointRadius: 0,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        interaction: { intersect: false },
+        scales: {
+          x: { display: false, title: {
+                display: false,
+                text: 'Workout Date'
+              } },
+          y: { title: { display: false, text: 'Volume (kg)' } }
+        }
+      }
+    });
+  }
+
+  private getExerciseSessionData(exerciseId: string): ExerciseSessionPoint[] {
+    if (!this.workoutSessionsData) return [];
+
+    return this.workoutSessionsData.reduce<ExerciseSessionPoint[]>((acc, session) => {
+      if (!session.exerciseLogs) return acc;
+
+      const logsForExercise = session.exerciseLogs.filter(
+        (log: any) => log.exerciseId === exerciseId
+      );
+
+      if (logsForExercise.length === 0) return acc;
+
+      const volume = logsForExercise.reduce(
+        (total: number, log: any) => total + (log.weight * log.reps),
+        0
+      );
+
+      const maxWeightInSession = logsForExercise.reduce(
+        (max: number, log: any) => log.weight > max ? log.weight : max,
+        0
+      );
+
+      acc.push({ session, volume, maxWeight: maxWeightInSession });
+      return acc;
+    }, []);
+  }
+
+  private formatLabel(session: any): string {
+    if (!session || !session.startTime) return 'Unknown Date';
+    const formattedDate = new Date(session.startTime).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric'
+    });
+    const splitName = session.split?.splitName || 'General';
+    return `${formattedDate} • ${splitName}`;
+  }
+
 }

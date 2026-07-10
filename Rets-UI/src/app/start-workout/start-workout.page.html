@@ -107,17 +107,33 @@
           Add Set
         </ion-button>
       </ion-card-content>
-      <ion-modal [trigger]="'open-workout-details-' + exercise.exerciseId">
+      <ion-modal (didPresent)="onModalOpen(exercise.exerciseId)" [trigger]="'open-workout-details-' + exercise.exerciseId">
         <ng-template>
           <ion-content>
-            <ion-toolbar class="">
+            <!-- Modal header -->
+            <ion-toolbar class="!pt-[6px]">
               <ion-title>{{ exercise.exerciseName }}</ion-title>
-              <!-- <ion-buttons slot="start">
-                <ion-button color="light" (click)="modal.dismiss()">Close</ion-button>
-              </ion-buttons> -->
             </ion-toolbar>
+            <!-- Exercise Video -->
             <div id="workout-gif" class="flex justify-center items-center m-[30px]">
               <img class="rounded-xl" [src]="'./assets/exercisesGif/' + exercise.exerciseId + '.gif' " alt="{{ exercise.exerciseName }}" width="300" height="200">
+            </div>
+            <!-- PR Card -->
+            <ion-card class="callout-card m-3 p-3">
+              <div class="callout-item flex pl-4 items-center" lines="none">
+                <ion-icon class="text-[25px]" name="trophy-outline" slot="start" color="warning"></ion-icon>
+                <ion-label class="mx-3">
+                  <h3 class="text-white">PR</h3>
+                  <!-- <p>Top Weight kg x Top Reps</p> -->
+                  <p>{{ prWeight }} kg x {{ prReps }} Reps</p>
+                </ion-label>
+              </div>
+            </ion-card>
+            <!-- Progress Graph -->
+            <div class="bg-[#1a1919] rounded-xl border border-[#262626] p-4">
+              <div class="h-[275px]">
+                <canvas #volumeCanvas></canvas>
+              </div>
             </div>
           </ion-content>
         </ng-template>

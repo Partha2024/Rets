@@ -3,15 +3,7 @@ import { Chart, LineController, LineElement, PointElement, LinearScale, Category
 import { workoutSession } from '../../../services/workoutSession.service';
 import { IonicModule } from "@ionic/angular";
 
-Chart.register(
-  LineController,
-  LineElement,
-  PointElement,
-  LinearScale,
-  CategoryScale,
-  Filler,
-  Tooltip
-);
+Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
 
 export type VolumeRange = | '7d' | '30d' | 'all';
 
