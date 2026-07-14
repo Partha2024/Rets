@@ -2,6 +2,8 @@ import { AfterViewInit, Component, ElementRef, ViewChild, Input } from '@angular
 import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip } from 'chart.js';
 import { workoutSession } from '../../../services/workoutSession.service';
 import { IonicModule } from "@ionic/angular";
+import { addIcons } from 'ionicons';
+import { chevronBack, chevronForward, hardwareChipOutline, trashOutline } from 'ionicons/icons';
 
 Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
 
@@ -15,6 +17,8 @@ export type VolumeRange = | '7d' | '30d' | 'all';
 })
 
 export class VolumeChartComponent implements AfterViewInit {
+
+    constructor() { addIcons({ chevronBack, chevronForward, hardwareChipOutline, trashOutline }); }
 
   private ranges: VolumeRange[] = [
     '7d',

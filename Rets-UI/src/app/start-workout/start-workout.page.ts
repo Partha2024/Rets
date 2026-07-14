@@ -1,15 +1,17 @@
 import { Component, OnInit, AfterViewInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, Input, ElementRef } from '@angular/core';
-import { NavController, ToastController, RefresherCustomEvent, LoadingController, AlertController, Platform, IonRouterOutlet } from '@ionic/angular';
+import { NavController, ToastController, RefresherCustomEvent, LoadingController, AlertController, Platform, IonRouterOutlet } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { SplitExercise, SplitService } from '../services/split.service';
 import { WorkoutService, lastWorkoutSession } from '../services/workoutSession.service';
-import { IonModal, ModalController } from '@ionic/angular';
+import { IonModal, ModalController } from '@ionic/angular/standalone';
 import { ReplaceExerciseModal } from './components/replace-exercise.component';
 import type { OverlayEventDetail } from '@ionic/core';
 import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip } from 'chart.js';
 import { workoutSession } from '../services/workoutSession.service';
 import { exercises, Exercise } from '../data/exercises.data';
+import { addIcons } from 'ionicons';
+import { arrowBackOutline, ellipsisVertical, checkmarkOutline, trashOutline, addOutline, syncOutline, trophyOutline } from 'ionicons/icons';
 
 type ExerciseWithOrder = Exercise & { sortOrder: number };
 Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip );
@@ -102,7 +104,7 @@ export class StartWorkoutPage implements OnInit {
     private alertController: AlertController,
     private platform: Platform,
     private routerOutlet: IonRouterOutlet,
-  ) {}
+  ) {addIcons({ arrowBackOutline, ellipsisVertical, checkmarkOutline, trashOutline, addOutline, syncOutline, trophyOutline });}
 
   groupedSessions: any[] = [];
   splitId!: number;

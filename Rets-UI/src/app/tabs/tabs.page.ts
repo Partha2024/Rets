@@ -1,4 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { addIcons } from 'ionicons';
+import { homeOutline, home, settingsOutline, personOutline, barbell, personCircleOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',
@@ -9,6 +11,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 })
 export class TabsPage {
 
-  constructor() {}
+  constructor() {
+    addIcons({ homeOutline, home, settingsOutline, personCircleOutline, barbell });
+  }
 
 }

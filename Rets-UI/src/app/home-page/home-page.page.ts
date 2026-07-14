@@ -15,6 +15,8 @@ import {
 } from '@ionic/angular';
 import { DatePipe } from '@angular/common';
 import { exercises, WeightCalculationType } from '../data/exercises.data';
+import { addIcons } from 'ionicons';
+import { checkmark, closeCircle, ellipsisVerticalCircle, trashOutline } from 'ionicons/icons';
 
 interface DisplaySession {
   sessionId: number | undefined;
@@ -71,7 +73,7 @@ export class HomePagePage implements OnInit {
     private menu: MenuController,
     private datePipe: DatePipe,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {addIcons({ checkmark, closeCircle, ellipsisVerticalCircle, trashOutline });}
 
   ngOnInit() {
     //fetching split data from db

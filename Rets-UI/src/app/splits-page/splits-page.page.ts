@@ -9,6 +9,8 @@ import {
   LoadingController,
 } from '@ionic/angular';
 import type { OverlayEventDetail } from '@ionic/core';
+import { addIcons } from 'ionicons';
+import { addCircleOutline, ellipsisVertical, syncOutline, trashOutline, swapVerticalOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-splits-page',
@@ -31,7 +33,7 @@ export class SplitsPagePage implements OnInit {
     private navCtrl: NavController,
     private loadingController: LoadingController,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {addIcons({ addCircleOutline, ellipsisVertical, syncOutline, trashOutline, swapVerticalOutline });}
 
   loadSplits(): void {
     this.splitService.getSplits().subscribe({

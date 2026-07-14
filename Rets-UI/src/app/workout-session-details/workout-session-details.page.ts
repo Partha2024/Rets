@@ -9,6 +9,8 @@ import {
 } from '../services/workoutSession.service';
 import { exercises, Exercise } from '../data/exercises.data';
 import { MuscleRegion } from './components/muscle-heatmap/muscle-heatmap.component';
+import { addIcons } from 'ionicons';
+import { calendarOutline, calendarClearOutline, barbell, trophyOutline } from 'ionicons/icons';
 
 interface ExerciseSetView {
   setNumber: number;
@@ -87,7 +89,7 @@ export class WorkoutSessionDetailsPage implements OnInit {
     private workoutService: WorkoutService,
     private datePipe: DatePipe,
     private toastController: ToastController
-  ) {}
+  ) {addIcons({ calendarOutline, calendarClearOutline, barbell, trophyOutline });}
 
   ngOnInit() {
     const paramId = this.route.snapshot.paramMap.get('sessionId');

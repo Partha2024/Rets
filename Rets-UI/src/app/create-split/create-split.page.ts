@@ -11,6 +11,8 @@ import {
 import { SplitService, Split, SplitExercise } from '../services/split.service';
 import { ActivatedRoute } from '@angular/router';
 import { exercises } from '../data/exercises.data';
+import { addIcons } from 'ionicons';
+import { arrowBackOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-create-split',
@@ -43,7 +45,7 @@ export class CreateSplitPage implements OnInit {
     private exerciseService: ExerciseService,
     private splitService: SplitService,
     private loadingController: LoadingController,
-  ) {}
+  ) { addIcons({ arrowBackOutline }); }
 
   ngOnInit(): void {
     //fetching split id from query params

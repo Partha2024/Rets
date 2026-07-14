@@ -5,6 +5,9 @@ import { Split, SplitExercise, SplitService } from '../services/split.service';
 import { NavController, ToastController } from '@ionic/angular';
 import { DomSanitizer } from '@angular/platform-browser';
 import { exercises } from '../data/exercises.data';
+import { addIcons } from 'ionicons';
+import { arrowBackOutline } from 'ionicons/icons';
+
 
 @Component({
   selector: 'app-reorder-exercises',
@@ -20,7 +23,7 @@ export class ReorderExercisesPage implements OnInit {
     private navCtrl: NavController,
     private toastController: ToastController,
     private loadingController: LoadingController,
-  ) {}
+  ) {addIcons({ arrowBackOutline });}
 
   exercises = exercises;
   splitId!: number;

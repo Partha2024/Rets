@@ -4,6 +4,8 @@ import { ApiTimingService, ApiTiming } from '../services/timing.service';
 import { CacheService } from '../services/cache.service';
 import { ToastController } from '@ionic/angular';
 import { WorkoutService, workoutSession } from '../services/workoutSession.service';
+import { addIcons } from 'ionicons';
+import { chevronBack, chevronForward, hardwareChipOutline, trashOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-profile-page',
@@ -28,7 +30,7 @@ export class ProfilePagePage implements OnInit {
     private workoutService: WorkoutService,
     private toastController: ToastController,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { addIcons({ chevronBack, chevronForward, hardwareChipOutline, trashOutline }); }
 
   ngOnInit() {
     this.timings$ = this.timingService.timings$;
