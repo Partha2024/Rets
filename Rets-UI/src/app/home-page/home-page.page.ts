@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
   WorkoutService,
@@ -70,6 +70,7 @@ export class HomePagePage implements OnInit {
     private loadingController: LoadingController,
     private menu: MenuController,
     private datePipe: DatePipe,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -78,10 +79,12 @@ export class HomePagePage implements OnInit {
       next: (data) => {
         this.workoutSessions = data;
         this.isLoading = false;
+        this.cdr.markForCheck();
         this.processSessions();
       },
       error: (err) => {
         this.isLoading = false;
+        this.cdr.markForCheck();
         console.error('Error loading exercises:', err);
       },
     });
@@ -189,6 +192,7 @@ export class HomePagePage implements OnInit {
     });
 
     this.displaySessions = tempSessions;
+    // this.cd.detectChanges(); 
   }
 
   getActionSheetDeleteButton() {

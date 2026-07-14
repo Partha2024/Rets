@@ -19,7 +19,7 @@
 
 
   <!-- Carousal -->
-  <swiper-container class="min-h-[320px] px-4 pb-8" slides-per-view="1" space-between="12" pagination="true">
+  <swiper-container class="min-h-[320px] px-4 pb-8" slides-per-view="1" space-between="12" pagination="true" [class.swiper-no-swiping]="isLoading">
 
     <!-- Activity Calendar -->
     <swiper-slide>
@@ -64,12 +64,12 @@
 
     <!-- More Stats -->
     <swiper-slide>
-      <div class="analytics-slide rounded-xl border border-[#262626] h-[375px] flex justify-center items-center bg-[#1a1919]">
-        <!-- <div class="flex justify-between items-center mb-4 invisible">
-          <ion-icon name="chevron-back" class="text-2xl text-[#3880ff]"></ion-icon>
-          <h3 class="font-lexend text-[#ffffff] text-lg text-center m-0">Volume Trend</h3>
-          <ion-icon name="chevron-forward" class="text-2xl text-[#3880ff]"></ion-icon>
-        </div> -->
+      <div class="flex justify-between items-center mb-4 invisible">
+        <ion-icon name="chevron-back" class="text-2xl text-[#3880ff]"></ion-icon>
+        <h3 class="font-lexend text-[#ffffff] text-lg text-center m-0">Volume Trend</h3>
+        <ion-icon name="chevron-forward" class="text-2xl text-[#3880ff]"></ion-icon>
+      </div>
+      <div class="analytics-slide rounded-xl border border-[#262626] h-[310px] flex justify-center items-center bg-[#1a1919]">
         <div class="rounded-xl p-4">
           <ion-button shape="round">More Stats</ion-button>
         </div>

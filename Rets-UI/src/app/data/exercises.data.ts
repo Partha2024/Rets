@@ -22,7 +22,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'barbell-squat.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quadriceps',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -40,7 +40,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'barbell-bench-press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Mid Chest (Pectoralis Major)',
+    primaryMuscle: 'Mid Chest',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -49,7 +49,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell_bench_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Mid Chest (Pectoralis Major)',
+    primaryMuscle: 'Mid Chest',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -58,7 +58,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'incline_bench_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Upper Chest (Pectoralis Major)',
+    primaryMuscle: 'Upper Chest',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -67,7 +67,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'incline_dumbbell_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Upper Chest (Pectoralis Major)',
+    primaryMuscle: 'Upper Chest',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -76,7 +76,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'decline_bench_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Lower Chest (Pectoralis Major)',
+    primaryMuscle: 'Lower Chest',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -85,7 +85,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'decline_dumbbell_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Lower Chest (Pectoralis Major)',
+    primaryMuscle: 'Lower Chest',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -94,7 +94,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'pec_dec.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Mid Chest (Pectoralis Major)',
+    primaryMuscle: 'Mid Chest',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -103,7 +103,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'lower_chest_cable_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Lower Chest (Pectoralis Major)',
+    primaryMuscle: 'Lower Chest',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -112,7 +112,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell_shoulder_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Shoulders',
-    primaryMuscle: 'Front Shoulders (Anterior Deltoid)',
+    primaryMuscle: 'Front Deltoid',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -121,7 +121,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'arnold_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Shoulders',
-    primaryMuscle: 'Front Shoulders (Anterior Deltoid)',
+    primaryMuscle: 'Front Deltoid',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -130,7 +130,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell_lateral_raise.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Shoulders',
-    primaryMuscle: 'Side Shoulders (Lateral Deltoid)',
+    primaryMuscle: 'Side Deltoid',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -139,7 +139,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'cable_lateral_raise.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Shoulders',
-    primaryMuscle: 'Side Shoulders (Lateral Deltoid)',
+    primaryMuscle: 'Side Shoulders',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -148,7 +148,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'barbell_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Biceps (Short Head)',
+    primaryMuscle: 'Biceps Short Head',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -166,7 +166,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'one_arm_tricep_pushdown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Upper Chest (Pectoralis Major)',
+    primaryMuscle: 'Upper Chest',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -175,7 +175,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'machine_leg_press.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -184,7 +184,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'plank.png',
     exerciseType: 'Bodyweight Timed',
     muscleGroup: 'Core',
-    primaryMuscle: 'Abdominals (Rectus Abdominis)',
+    primaryMuscle: 'Abdominals',
     weightCalculationType: WeightCalculationType.TIME_HOLD,
   },
   {
@@ -193,7 +193,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'pullup.png',
     exerciseType: 'Bodyweight Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Lats (Latissimus Dorsi)',
+    primaryMuscle: 'Lats',
     weightCalculationType: WeightCalculationType.REPS_ONLY,
   },
   {
@@ -202,7 +202,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'pushup.png',
     exerciseType: 'Bodyweight Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Mid Chest (Pectoralis Major)',
+    primaryMuscle: 'Mid Chest',
     weightCalculationType: WeightCalculationType.REPS_ONLY,
   },
   {
@@ -211,7 +211,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'seated_cable_row.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -220,7 +220,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'triceps_pushdown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Triceps (Triceps Brachii)',
+    primaryMuscle: 'Triceps',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -229,7 +229,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'bent-over-row.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -238,7 +238,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'close-grip-lat-pulldown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -247,7 +247,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'lat-pulldown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Upper Back (Trapezius)',
+    primaryMuscle: 'Upper Traps',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -256,7 +256,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'reverse-grip-lat-pulldown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -265,7 +265,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'straight-arm-pulldown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -274,7 +274,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'single-arm-dumbbell-row.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -283,7 +283,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'machine-row.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -292,7 +292,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'machine-reverse-fly.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Rear Shoulders (Posterior Deltoid)',
+    primaryMuscle: 'Rear Shoulders Delts',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -301,7 +301,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell-shrug.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Upper Back (Trapezius)',
+    primaryMuscle: 'Upper Traps',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -310,7 +310,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'prechure_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Biceps (Short Head)',
+    primaryMuscle: 'Biceps Short Head',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -319,7 +319,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'incline_dumbbell_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Biceps (Long Head)',
+    primaryMuscle: 'Biceps Long Head',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -328,7 +328,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'hammer_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Biceps (Brachialis)',
+    primaryMuscle: 'Biceps, Brachialis',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -337,7 +337,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Biceps (Short Head)',
+    primaryMuscle: 'Biceps Short Head',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -346,7 +346,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'cable_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Biceps (Short Head)',
+    primaryMuscle: 'Biceps Short Head',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -355,7 +355,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'bodyweight-lunge.png',
     exerciseType: 'Bodyweight Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType:  WeightCalculationType.REPS_ONLY,
   },
   {
@@ -364,7 +364,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell-lunge.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -382,7 +382,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'goblet-squat.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -391,7 +391,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'leg-extension.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -418,7 +418,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'machine-standing-calf-raise.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Calves (Gastrocnemius)',
+    primaryMuscle: 'Calves, Gastrocnemius',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -427,7 +427,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'seated-calf-raise.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Calves (Soleus)',
+    primaryMuscle: 'Calves, Soleus',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -436,7 +436,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'smith-machine-squat.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -445,7 +445,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'cable-overhead-tricep-extension.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Triceps',
-    primaryMuscle: 'Triceps (Long Head)',
+    primaryMuscle: 'Tricep Long Head',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -454,7 +454,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'single_arm_dumbbell_extension.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Triceps',
-    primaryMuscle: 'Triceps (Long Head)',
+    primaryMuscle: 'Tricep Long Head',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -463,7 +463,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'tricep_rope_pushdown.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Triceps',
-    primaryMuscle: 'Triceps (Lateral Head)',
+    primaryMuscle: 'Triceps Lateral Head',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -472,7 +472,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell-tricep-kickback.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Triceps',
-    primaryMuscle: 'Triceps (Lateral Head)',
+    primaryMuscle: 'Triceps Lateral Head',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -481,7 +481,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'incline-chest-press-machine.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Chest',
-    primaryMuscle: 'Pectorals (Middle)',
+    primaryMuscle: 'Mid Chest',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -490,7 +490,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'wide-grip-lat-pulldown-machine.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Latissimus Dorsi',
+    primaryMuscle: 'Lats',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -499,7 +499,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'biceps-curl-machine.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Biceps',
-    primaryMuscle: 'Biceps (Long Head)',
+    primaryMuscle: 'Bicep Long Head',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -508,7 +508,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'shoulder-press-machine.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Shoulders',
-    primaryMuscle: 'Deltoids (Anterior)',
+    primaryMuscle: 'Front Delts',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -517,7 +517,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'lateral-raise-machine.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Shoulders',
-    primaryMuscle: 'Deltoids (Lateral)',
+    primaryMuscle: 'Side Delts',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -526,7 +526,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'cable_hammer_curl.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Arms',
-    primaryMuscle: 'Biceps (Brachialis)',
+    primaryMuscle: 'Biceps, Brachialis',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -535,7 +535,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'single_arm_cable_row.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Middle Back (Rhomboids)',
+    primaryMuscle: 'Mid Back',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -544,7 +544,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'machine_hack_squat.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType: WeightCalculationType.PER_SIDE_BARBELL,
   },
   {
@@ -553,7 +553,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell-split-squat.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Legs',
-    primaryMuscle: 'Quads (Quadriceps)',
+    primaryMuscle: 'Quads',
     weightCalculationType: WeightCalculationType.PER_HAND_DUMBBELL,
   },
   {
@@ -562,7 +562,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'face_pulls.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Back',
-    primaryMuscle: 'Rear Shoulders (Posterior Deltoid)',
+    primaryMuscle: 'Rear Delts',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
   {
@@ -571,7 +571,7 @@ export const exercises: Exercise[] = [
     exerciseImage: 'dumbbell-tricep-kickback.png',
     exerciseType: 'Weighted Reps',
     muscleGroup: 'Triceps',
-    primaryMuscle: 'Triceps (Lateral Head)',
+    primaryMuscle: 'Triceps Lateral Head',
     weightCalculationType: WeightCalculationType.MACHINE_STACK,
   },
 ];

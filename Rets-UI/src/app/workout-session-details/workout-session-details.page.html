@@ -122,7 +122,7 @@
 
   <ng-template #stateBlock>
     <div class="state-block ion-padding text-center">
-      <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+      <ion-spinner *ngIf="isLoading" name="circular"></ion-spinner>
       <ion-text color="medium" *ngIf="!isLoading">{{ loadError }}</ion-text>
       <ion-button *ngIf="!isLoading" fill="clear" (click)="goBack()">
         Go back

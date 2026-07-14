@@ -153,11 +153,11 @@
   </ion-content>
 
   <ng-template #noSessions>
-    <div class="ion-padding text-center">
+    <div class="ion-padding text-center flex h-full justify-center items-center">
       <ion-text *ngIf="!isLoading" color="medium" class="ion-padding text-center">
         <p color="medium">No Session Logs found.</p>
       </ion-text>
-      <ion-spinner *ngIf="isLoading" name="dots" class=""></ion-spinner>
+      <ion-spinner name="circular" *ngIf="isLoading" class=""></ion-spinner>
     </div>
   </ng-template>
 </div>

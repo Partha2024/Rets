@@ -52,11 +52,11 @@
           </ion-card>
         </ion-list>
         <ng-template #noSplits>
-          <div class="ion-padding text-center">
+          <div class="ion-padding text-center flex h-[65vh] justify-center items-center">
             <ion-text *ngIf="!isLoading" color="medium" class="ion-padding text-center">
               <p color="medium">No splits found. Go create one!</p>
             </ion-text>
-            <ion-spinner *ngIf="isLoading" name="dots" class=""></ion-spinner>
+            <ion-spinner *ngIf="isLoading" name="circular" class=""></ion-spinner>
           </div>
         </ng-template>
       </ion-list>    

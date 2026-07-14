@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { SplitService, Split } from '../services/split.service';
 import {
@@ -30,6 +30,7 @@ export class SplitsPagePage implements OnInit {
     private alertController: AlertController,
     private navCtrl: NavController,
     private loadingController: LoadingController,
+    private cdr: ChangeDetectorRef
   ) {}
 
   loadSplits(): void {
@@ -37,10 +38,12 @@ export class SplitsPagePage implements OnInit {
       next: (data) => {
         this.splits = data;
         this.isLoading = false;
+        this.cdr.markForCheck();
       },
       error: (err) => {
         this.isLoading = false;
         console.error('Error loading exercises:', err);
+        this.cdr.markForCheck();
       },
     });
   }

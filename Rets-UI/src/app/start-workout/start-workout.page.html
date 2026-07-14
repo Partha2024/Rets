@@ -13,7 +13,7 @@
 </ion-header>
 
 <div *ngIf="isLoading" class="h-full flex items-center justify-center">
-  <ion-spinner id="start-workout-loading" *ngIf="isLoading" name="crescent"></ion-spinner>
+  <ion-spinner id="start-workout-loading" *ngIf="isLoading" name="circular"></ion-spinner>
 </div>
 <ion-content [fullscreen]="true" *ngIf="!isLoading">
   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
@@ -66,15 +66,30 @@
                 </div>
                 <!-- Previous_Bodyweight_Reps -->
                 <div class="previous w-[120px] text-center" *ngIf="exercise.exerciseType === 'Bodyweight Reps'">
-                  <ion-input [readonly]="true" [value]="" [placeholder]="lastSessionData[exercise.exerciseId][i].reps+' Reps'"></ion-input>
+                  <ion-input 
+                    [readonly]="true" 
+                    [value]="" 
+                    [placeholder]="lastSessionData[exercise.exerciseId][i].reps+' Reps'" 
+                    (click)="copyPreviousValues(exercise.exerciseId, i, exercise.exerciseType)">
+                  </ion-input>
                 </div>
                 <!-- Previous_Weighted_Reps -->
                 <div class="previous w-[120px] text-center" *ngIf="exercise.exerciseType === 'Weighted Reps'">
-                  <ion-input [readonly]="true" [value]="" [placeholder]="lastSessionData[exercise.exerciseId][i].weight+'kg x '+lastSessionData[exercise.exerciseId][i].reps+' Reps'"></ion-input>
+                  <ion-input 
+                    [readonly]="true" 
+                    [value]="" 
+                    [placeholder]="lastSessionData[exercise.exerciseId][i].weight+'kg x '+lastSessionData[exercise.exerciseId][i].reps+' Reps'"
+                    (click)="copyPreviousValues(exercise.exerciseId, i, exercise.exerciseType)">
+                  </ion-input>
                 </div>
                 <!-- Previous_Bodyweight_Timed -->
                 <div class="previous w-[120px] text-center" *ngIf="exercise.exerciseType === 'Bodyweight Timed'">
-                  <ion-input [readonly]="true" [value]="" [placeholder]="lastSessionData[exercise.exerciseId][i].time"></ion-input>
+                  <ion-input 
+                    [readonly]="true" 
+                    [value]="" 
+                    [placeholder]="lastSessionData[exercise.exerciseId][i].time"
+                    (click)="copyPreviousValues(exercise.exerciseId, i, exercise.exerciseType)">
+                  </ion-input>
                 </div>
                 <!-- Weight -->
                 <div class="weight w-[60px] text-center text-white" *ngIf="exercise.exerciseType === 'Weighted Reps'">
@@ -130,6 +145,29 @@
               </div>
             </ion-card>
             <!-- Progress Graph -->
+            <div class="chip-container flex justify-evenly">
+              <ion-chip
+                color="primary"
+                [outline]="!isChipSelected('volume')"
+                class="px-3 py-1 border-1 border-solid rounded-2xl"
+                (click)="selectMetric('volume')">
+                Volume
+              </ion-chip>
+              <ion-chip
+                color="primary"
+                [outline]="!isChipSelected('maxWeight')"
+                class="px-3 py-1 border-1 border-solid rounded-2xl"
+                (click)="selectMetric('maxWeight')">
+                Max Weight
+              </ion-chip>
+              <ion-chip
+                color="primary"
+                [outline]="!isChipSelected('totalReps')"
+                class="px-3 py-1 border-1 border-solid rounded-2xl"
+                (click)="selectMetric('totalReps')">
+                Total Reps
+              </ion-chip>
+            </div>
             <div class="bg-[#1a1919] rounded-xl border border-[#262626] p-4">
               <div class="h-[275px]">
                 <canvas #volumeCanvas></canvas>
@@ -143,13 +181,18 @@
     <!-- Add Exercise and Discard Workout Buttons -->
     <div class="flex justify-evenly items-center mb-4">
       <!-- add exercise button -->
-      <ion-button id="add-exercise-modal" expand="block" size="small" class="m-y h-[45px] w-[170px] text-base font-semibold" fill="outline">
+      <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+        <ion-fab-button id="add-exercise-modal">
+          <ion-icon name="add"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+      <!-- <ion-button id="add-exercise-modal" expand="block" size="small" class="m-y h-[45px] w-[170px] text-base font-semibold" fill="outline">
         <ion-icon class="mr-2" name="add-outline"></ion-icon> Add Exercise
-      </ion-button>
+      </ion-button> -->
       <ion-modal trigger="add-exercise-modal" (willDismiss)="onWillDismiss($event)">
         <ng-template>
           <ion-header>
-            <ion-toolbar>
+            <ion-toolbar class="!pt-[10px]">
               <ion-buttons slot="start">
                 <ion-button (click)="cancel()">Cancel</ion-button>
               </ion-buttons>
@@ -186,7 +229,7 @@
             </ion-list>
             <ng-template #loading>
               <div class="ion-padding text-center">
-                <ion-spinner name="dots" class=""></ion-spinner>
+                <ion-spinner name="circular" class=""></ion-spinner>
               </div>
             </ng-template>
 
@@ -197,9 +240,9 @@
         </ng-template>
       </ion-modal>
       <!-- discard workout button -->
-      <ion-button expand="block" size="small" class="m-y h-[45px] w-[170px] text-base" color="danger" fill="outline">
+      <!-- <ion-button expand="block" size="small" class="m-y h-[45px] w-[170px] text-base" color="danger" fill="outline">
         <ion-icon class="mr-2" name="trash-outline"></ion-icon> Discard
-      </ion-button>
+      </ion-button> -->
     </div>
   </ion-list>
 </ion-content>  
