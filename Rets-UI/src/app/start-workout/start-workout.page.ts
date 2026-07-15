@@ -32,7 +32,7 @@ type MetricType = 'volume' | 'maxWeight' | 'totalReps';
 })
 
 export class StartWorkoutPage implements OnInit {
-  @ViewChild(IonModal) modal!: IonModal;
+  @ViewChild('addExerciseModal') modal!: IonModal;
   
 
   setInputs: {
@@ -564,30 +564,85 @@ export class StartWorkoutPage implements OnInit {
     }
   }
 
+  onModalWillPresent(): void {
+    this.editSelectedExerciseIds = new Set(
+      Array.from(this.selectedExerciseIds).map((e: any) => e.exerciseId)
+    );
+  }
+
   cancel() {
     this.modal.dismiss(null, 'cancel');
   }
 
-  confirm() {
-    this.modal.dismiss(null, 'confirm');
-    // immutably add new ids and recompute
-    let changed = false;
+  // confirm() {
+  //   console.log("Confirmation button clicked");
+  //   this.modal.dismiss(null, 'confirm');
+  //   // immutably add new ids and recompute
+  //   let changed = false;
+  //   const newSet = new Set(this.selectedExerciseIds);
+  //   this.editSelectedExerciseIds.forEach((id) => {
+  //     const exists = Array.from(newSet).some((e: any) => e.exerciseId === id);
+  //     if (!exists) {
+  //       newSet.add({
+  //         exerciseId: id,
+  //         sortOrder: newSet.size + 1,
+  //       });
+  //       changed = true;
+  //     }
+  //   });
+  //   if (changed) {
+  //     this.selectedExerciseIds = newSet;
+  //     this.recomputeSelectedExercises();
+  //     this.cdr.markForCheck();
+  //   }
+  // }
+
+  confirm(): void {
     const newSet = new Set(this.selectedExerciseIds);
+    let changed = false;
+
+    // Additions — staged ids not yet committed
     this.editSelectedExerciseIds.forEach((id) => {
       const exists = Array.from(newSet).some((e: any) => e.exerciseId === id);
       if (!exists) {
-        newSet.add({
-          exerciseId: id,
-          sortOrder: newSet.size + 1,
-        });
+        if (this.lastSessionData[id]) {
+          this.setInputs[id] = this.lastSessionData[id].map(set => ({
+            weight: set.weight,
+            reps: set.reps,
+            time: set.time,
+          }));
+        } else {
+          const emptySet = { weight: 0, reps: 0, time: '0' };
+          this.lastSessionData[id] = [];
+          this.setInputs[id] = [];
+          Array.from({ length: 3 }).forEach(() => {
+            this.lastSessionData[id].push({ ...emptySet });
+            this.setInputs[id].push({ ...emptySet });
+          });
+        }
+
+        newSet.add({ exerciseId: id, sortOrder: newSet.size + 1 });
+        this.selectionTimestamps.set(id, Date.now());
         changed = true;
       }
     });
+
+    // Removals — committed ids that got unchecked in the modal
+    Array.from(newSet).forEach((e: any) => {
+      if (!this.editSelectedExerciseIds.has(e.exerciseId)) {
+        newSet.delete(e);
+        this.selectionTimestamps.delete(e.exerciseId);
+        changed = true;
+      }
+    });
+
     if (changed) {
       this.selectedExerciseIds = newSet;
       this.recomputeSelectedExercises();
       this.cdr.markForCheck();
     }
+
+    this.modal.dismiss(null, 'confirm');
   }
 
   onWillDismiss(event: CustomEvent<OverlayEventDetail>) {
@@ -596,52 +651,64 @@ export class StartWorkoutPage implements OnInit {
     }
   }
 
-  toggleExerciseSelection(id: string) {
-    const existing = Array.from(this.selectedExerciseIds).find(
-      (e: any) => e.exerciseId === id,
-    );
-    const newSet = new Set(this.selectedExerciseIds);
+  // toggleExerciseSelection(id: string) {
+  //   const existing = Array.from(this.selectedExerciseIds).find(
+  //     (e: any) => e.exerciseId === id,
+  //   );
+  //   const newSet = new Set(this.selectedExerciseIds);
 
-    if (existing) {
-      newSet.delete(existing);
-      this.selectionTimestamps.delete(id);
+  //   if (existing) {
+  //     newSet.delete(existing);
+  //     this.selectionTimestamps.delete(id);
+  //   } else {
+  //     if (this.lastSessionData[id]) {
+  //       this.setInputs[id] = [];
+  //       this.lastSessionData[id].forEach((set) => {
+  //         const tempSet = {
+  //           weight: set.weight,
+  //           reps: set.reps,
+  //           time: set.time,
+  //         };
+  //         this.setInputs[id].push({ ...tempSet });
+  //       });
+  //     } else {
+  //       const emptySet = { weight: 0, reps: 0, time: '0' };
+  //       this.lastSessionData[id] = [];
+  //       this.setInputs[id] = [];
+  //       Array.from({ length: 3 }).forEach(() => {
+  //         this.lastSessionData[id].push({ ...emptySet });
+  //         this.setInputs[id].push({ ...emptySet });
+  //       });
+  //     }
+  //     newSet.add({
+  //       exerciseId: id,
+  //       sortOrder: newSet.size + 1,
+  //     });
+  //     this.editSelectedExerciseIds.add(id);
+  //     this.selectionTimestamps.set(id, Date.now());
+  //   }
+
+  //   this.selectedExerciseIds = newSet;
+  //   this.recomputeSelectedExercises();
+  //   this.cdr.markForCheck();
+  // }
+
+  toggleExerciseSelection(id: string): void {
+    if (this.editSelectedExerciseIds.has(id)) {
+      this.editSelectedExerciseIds.delete(id);
     } else {
-      if (this.lastSessionData[id]) {
-        this.setInputs[id] = [];
-        this.lastSessionData[id].forEach((set) => {
-          const tempSet = {
-            weight: set.weight,
-            reps: set.reps,
-            time: set.time,
-          };
-          this.setInputs[id].push({ ...tempSet });
-        });
-      } else {
-        const emptySet = { weight: 0, reps: 0, time: '0' };
-        this.lastSessionData[id] = [];
-        this.setInputs[id] = [];
-        Array.from({ length: 3 }).forEach(() => {
-          this.lastSessionData[id].push({ ...emptySet });
-          this.setInputs[id].push({ ...emptySet });
-        });
-      }
-      newSet.add({
-        exerciseId: id,
-        sortOrder: newSet.size + 1,
-      });
       this.editSelectedExerciseIds.add(id);
-      this.selectionTimestamps.set(id, Date.now());
     }
-
-    this.selectedExerciseIds = newSet;
-    this.recomputeSelectedExercises();
-    this.cdr.markForCheck();
   }
 
+  // isSelected(id: string): boolean {
+  //   return Array.from(this.selectedExerciseIds).some(
+  //     (e: any) => e.exerciseId === id,
+  //   );
+  // }
+
   isSelected(id: string): boolean {
-    return Array.from(this.selectedExerciseIds).some(
-      (e: any) => e.exerciseId === id,
-    );
+    return this.editSelectedExerciseIds.has(id);
   }
 
   get filteredExercises() {
@@ -728,7 +795,6 @@ export class StartWorkoutPage implements OnInit {
 
     const config = this.metricConfig[this.selectedMetric];
     const dataset = this.chart.data.datasets[0];
-
     dataset.label = config.label;
     dataset.data = this.chronologicalData.map(config.getValue);
     dataset.borderColor = config.color;
@@ -892,7 +958,7 @@ export class StartWorkoutPage implements OnInit {
         }
       }
     });
-}
+  }
 
   private getExerciseSessionData(exerciseId: string): ExerciseSessionPoint[] {
     if (!this.workoutSessionsData) return [];

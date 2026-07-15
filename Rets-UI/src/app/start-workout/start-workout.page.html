@@ -20,7 +20,7 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <ion-list class="mt-6">
+  <ion-list class="mt-6 min-h-[90vh]">
     <ion-card class="bg-transparent mx-0 my-4" *ngFor="let exercise of selectedExercises; let j = index">
       <!-- Card Header -->
       <ion-card-header class="p-0">
@@ -116,7 +116,7 @@
           </ion-item-sliding>
         </ion-list>
         <!-- Add Set Button -->
-        <ion-button expand="block" size="small" class="m-4 h-[45px] text-base" color="light" 
+        <ion-button expand="block" size="small" class="m-4 h-[45px] text-base" style="--border-radius: 12px" color="light" 
           (click)="addMoreSets(exercise.exerciseId)">
           <ion-icon class="mr-2" name="add-outline"></ion-icon>
           Add Set
@@ -140,37 +140,40 @@
                 <ion-label class="mx-3">
                   <h3 class="text-white">PR</h3>
                   <!-- <p>Top Weight kg x Top Reps</p> -->
-                  <p>{{ prWeight }} kg x {{ prReps }} Reps</p>
+                  <p *ngIf="data.length > 0; else noRecords">{{ prWeight }} kg x {{ prReps }} Reps</p>
+                  <ng-template #noRecords><p>No Records Found</p></ng-template>
                 </ion-label>
               </div>
             </ion-card>
             <!-- Progress Graph -->
-            <div class="chip-container flex justify-evenly">
-              <ion-chip
-                color="primary"
-                [outline]="!isChipSelected('volume')"
-                class="px-3 py-1 border-1 border-solid rounded-2xl"
-                (click)="selectMetric('volume')">
-                Volume
-              </ion-chip>
-              <ion-chip
-                color="primary"
-                [outline]="!isChipSelected('maxWeight')"
-                class="px-3 py-1 border-1 border-solid rounded-2xl"
-                (click)="selectMetric('maxWeight')">
-                Max Weight
-              </ion-chip>
-              <ion-chip
-                color="primary"
-                [outline]="!isChipSelected('totalReps')"
-                class="px-3 py-1 border-1 border-solid rounded-2xl"
-                (click)="selectMetric('totalReps')">
-                Total Reps
-              </ion-chip>
-            </div>
-            <div class="bg-[#1a1919] rounded-xl border border-[#262626] p-4">
-              <div class="h-[275px]">
-                <canvas #volumeCanvas></canvas>
+            <div id="progress_graph_container" *ngIf="data.length > 0;">
+              <div class="chip-container flex justify-evenly">
+                <ion-chip
+                  color="primary"
+                  [outline]="!isChipSelected('volume')"
+                  class="px-3 py-1 border-1 border-solid rounded-2xl"
+                  (click)="selectMetric('volume')">
+                  Volume
+                </ion-chip>
+                <ion-chip
+                  color="primary"
+                  [outline]="!isChipSelected('maxWeight')"
+                  class="px-3 py-1 border-1 border-solid rounded-2xl"
+                  (click)="selectMetric('maxWeight')">
+                  Max Weight
+                </ion-chip>
+                <ion-chip
+                  color="primary"
+                  [outline]="!isChipSelected('totalReps')"
+                  class="px-3 py-1 border-1 border-solid rounded-2xl"
+                  (click)="selectMetric('totalReps')">
+                  Total Reps
+                </ion-chip>
+              </div>
+              <div class="bg-[#1a1919] rounded-xl border border-[#262626] p-4">
+                <div class="h-[275px]">
+                  <canvas #volumeCanvas></canvas>
+                </div>
               </div>
             </div>
           </ion-content>
@@ -189,7 +192,7 @@
       <!-- <ion-button id="add-exercise-modal" expand="block" size="small" class="m-y h-[45px] w-[170px] text-base font-semibold" fill="outline">
         <ion-icon class="mr-2" name="add-outline"></ion-icon> Add Exercise
       </ion-button> -->
-      <ion-modal trigger="add-exercise-modal" (willDismiss)="onWillDismiss($event)">
+      <ion-modal #addExerciseModal [backdropDismiss]="false" trigger="add-exercise-modal" (willPresent)="onModalWillPresent()" (willDismiss)="onWillDismiss($event)">
         <ng-template>
           <ion-header>
             <ion-toolbar class="!pt-[10px]">
@@ -198,7 +201,7 @@
               </ion-buttons>
               <ion-title>Add Exercise</ion-title>
               <ion-buttons slot="end">
-                <ion-button (click)="confirm()" [strong]="true">Confirm</ion-button>
+                <ion-button (click)="confirm()" [strong]="true"><ion-icon name="checkmark-outline"></ion-icon></ion-button>
               </ion-buttons>
             </ion-toolbar>
           </ion-header>
@@ -208,7 +211,6 @@
               placeholder="Search exercises"
               debounce="200">
             </ion-searchbar>
-
             <ion-list *ngIf="exercises.length > 0; else loading" id="add-new-exercise" >
               <ion-card *ngFor="let exercise of filteredExercises" class="mx-0 my-3">
                 <ion-item lines="none" class="">
