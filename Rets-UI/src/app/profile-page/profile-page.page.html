@@ -115,10 +115,15 @@
           </ng-template>
 
           <div class="flex justify-end mt-4">
-              <ion-button color="danger" fill="outline" (click)="clearCache()" [disabled]="isClearingCache" size="small" class="font-manrope">
+              <!-- <ion-button color="danger" fill="outline" (click)="clearCache()" [disabled]="isClearingCache" size="small" class="font-manrope">
                   <ion-icon name="trash-outline" slot="start"></ion-icon>
                   Clear Cache
-              </ion-button>
+              </ion-button> -->
+              <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+                <ion-fab-button color="danger" (click)="clearCache()" [disabled]="isClearingCache">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-fab-button>
+              </ion-fab>
           </div>
         </div>
       </ion-accordion>

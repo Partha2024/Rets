@@ -82,15 +82,69 @@
       </ion-chip>
     </div>
 
-    <ion-card class="m-0 rounded-none min-h-full">
+    <!-- Searchbar & filters -->
+    <div class="rounded-[9999px] border-2 overflow-hidden mx-4 h-[45px] pt-[2px] pl-[6px]">
+      <ion-searchbar class="custom !p-0 !min-h-[0px]"></ion-searchbar>
+    </div>
+    <div class="mt-4 flex items-center gap-3 px-4">
+      <div class="flex h-12 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[#18181b] px-4 text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)]">
+        <ion-icon name="search-outline" class="shrink-0 text-xl"></ion-icon>
+        <span class="text-base">Search sessions</span>
+      </div>
+      <button class="flex h-12 w-12 items-center justify-center !rounded-full border border-white/10 bg-[#18181b] text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)]">
+        <ion-icon name="options-outline" class="text-xl"></ion-icon>
+      </button>
+    </div>
+    <!-- filter chips -->
+    <div class="mx-4 mt-4 flex gap-2 overflow-x-auto pb-1 scrollbar-none">
+      <button *ngFor="let split of availableSplits" class="shrink-0 !rounded-full border border-[#7f22fe] bg-[#7f22fe] !px-4 !py-3 text-base font-medium text-[#f5f3ff] shadow-[0_0_18px_oklch(0.541_0.281_293.009/.45)]">{{split}}</button>
+      <!-- <button class="shrink-0 !rounded-full border border-white/10 bg-[#18181b] !px-5 !py-3 text-base font-medium text-[#9f9fa9]">Cardio</button> -->
+    </div>
+    
+    <!-- Session feed -->
+    <div class="space-y-4 px-4 pt-4">
+      <article 
+        *ngFor="let session of displaySessions; let i = index" 
+        [routerLink]="['/workout-session', session.sessionId]"
+        routerDirection="forward"
+        class="rounded-[28px] border border-white/10 bg-[#18181b] p-5 shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.08),0_18px_40px_rgba(0,0,0,0.45),0_0_30px_oklch(0.541_0.281_293.009/.12)]">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7f22fe]/15 text-[#7f22fe] shadow-[0_0_18px_oklch(0.541_0.281_293.009/.35)]">
+              <ion-icon name="flame-outline" class="text-2xl"></ion-icon>
+            </div>
+            <h3 class="text-2xl !mt-[10px] font-semibold tracking-[-0.4px] text-[#fafafa]">{{ session.splitName }}</h3>
+          </div>
+          <div class="pt-1 text-sm text-[#9f9fa9]">{{ session.startTime | date: 'dd MMMM yy' }}</div>
+        </div>
+        <div class="mt-5 gap-3">
+          <div class="rounded-2xl border border-white/10 bg-[#09090b]/40 p-4">
+            <div class="flex items-center gap-2 text-[#9f9fa9]">
+              <ion-icon name="barbell-outline" class="text-base"></ion-icon>
+              <span class="text-sm">Total volume</span>
+            </div>
+            <div class="mt-2 text-xl font-semibold tracking-[-0.4px] text-[#fafafa]">{{session.totalVolume}} kg</div>
+          </div>
+        </div>  
+        <div class="mt-4 flex flex-wrap gap-2">
+          <!-- <span class="rounded-full border border-white/10 bg-[#27272a] px-3 py-1.5 text-sm text-[#fafafa]">{{ exercise.numberOfSets }} * {{ exercise.exerciseName }}</span> -->
+          <span *ngFor="let exercise of session.exercises" #badge class="inline-block max-w-full whitespace-nowrap overflow-hidden rounded-full border border-white/10 bg-[#27272a] px-3 py-1.5 text-sm text-[#fafafa]"
+            [class.text-blur-end]="badge.scrollWidth > badge.clientWidth">
+            {{ exercise.numberOfSets }} * {{ exercise.exerciseName }}
+          </span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Session Cards -->
+    <!-- <ion-card class="m-0 rounded-none min-h-full">
       <ion-list
         [inset]="true"
         *ngFor="let session of displaySessions; let i = index"
-        class="session-card"
+        class="session-card !rounded-[23px] border-1 border-white"
         [routerLink]="['/workout-session', session.sessionId]"
         routerDirection="forward"
       >
-        <!-- Header - Split Name & Menu Icon -->
         <ion-item lines="full" class="p-0">
           <ion-label class="p-0 m-0 mt-3">
             <h2 class="text-xl"><strong>{{ session.splitName }}</strong></h2>
@@ -112,7 +166,6 @@
           ></ion-action-sheet>
         </ion-item>
   
-        <!-- Volumt & Sets -->
         <ion-item class="top-[-8px]" lines="inset">
           <div class="w-[95px]">
             <ion-input
@@ -134,7 +187,6 @@
           </div>
         </ion-item>
   
-        <!-- Exercises and number of Sets -->
         <ion-item-group
           *ngFor="let exercise of session.exercises"
           class="pb-2"
@@ -149,7 +201,7 @@
           </ion-item>
         </ion-item-group>
       </ion-list>
-    </ion-card>
+    </ion-card> -->
   </ion-content>
 
   <ng-template #noSessions>

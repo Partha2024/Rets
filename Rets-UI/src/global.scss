@@ -67,3 +67,10 @@ ion-toolbar {
 .alert-button-confirm {
   color: #e00719 !important;
 }
+
+@layer utilities {
+  .text-blur-end {
+    mask-image: linear-gradient(to right, #000 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 80%, transparent 100%);
+  }
+}
