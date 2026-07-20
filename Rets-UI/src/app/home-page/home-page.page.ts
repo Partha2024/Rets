@@ -155,15 +155,16 @@ export class HomePagePage implements OnInit {
   }
 
   applyFilter(type: 'all' | 'split' | 'day', value: string = '') {
+    console.log("apply filter called");
     this.filterType = type;
     if (type === 'split') {
       this.selectedSplitFilter = value;
-      this.selectedDayFilter = ''; // Reset others
+      this.selectedDayFilter = '';
     } else if (type === 'day') {
       this.selectedDayFilter = value;
       this.selectedSplitFilter = ''; // Reset others
     } else {
-      this.selectedSplitFilter = '';
+      this.selectedSplitFilter = 'all';
       this.selectedDayFilter = '';
     }
     this.applySortAndFilter();
@@ -303,5 +304,10 @@ export class HomePagePage implements OnInit {
       this.isRefreshing = false;
       event.target.complete();
     }, 1000);
+  }
+
+  toggleSort() {
+    this.sortBy = this.sortBy === 'date-desc' ? 'date-asc' : 'date-desc';
+    this.applySortAndFilter();
   }
 }

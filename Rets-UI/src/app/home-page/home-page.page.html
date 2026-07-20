@@ -61,9 +61,9 @@
 <div class="ion-page" id="main-content">
   <ion-header>
     <ion-toolbar>
-      <ion-buttons slot="start">
+      <!-- <ion-buttons slot="start">
         <ion-menu-button></ion-menu-button>
-      </ion-buttons>
+      </ion-buttons> -->
       <ion-title>Home</ion-title>
     </ion-toolbar>
   </ion-header>
@@ -74,31 +74,45 @@
     </ion-refresher>
     
     <!-- Active Filters Display -->
-    <div class="px-3 py-2" *ngIf="filterType !== 'all'">
+    <!-- <div class="px-3 py-2" *ngIf="filterType !== 'all'">
       <ion-chip (click)="applyFilter('all')" class="p-3">
         <ion-label *ngIf="filterType === 'split'">{{ selectedSplitFilter }}</ion-label>
         <ion-label *ngIf="filterType === 'day'">{{ selectedDayFilter }}</ion-label>
         <ion-icon name="close-circle"></ion-icon>
       </ion-chip>
-    </div>
+    </div> -->
 
     <!-- Searchbar & filters -->
-    <div class="rounded-[9999px] border-2 overflow-hidden mx-4 h-[45px] pt-[2px] pl-[6px]">
+    <!-- <div class="rounded-[9999px] border-2 overflow-hidden mx-4 h-[45px] pt-[2px] pl-[6px]">
       <ion-searchbar class="custom !p-0 !min-h-[0px]"></ion-searchbar>
-    </div>
+    </div> -->
     <div class="mt-4 flex items-center gap-3 px-4">
       <div class="flex h-12 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[#18181b] px-4 text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)]">
         <ion-icon name="search-outline" class="shrink-0 text-xl"></ion-icon>
         <span class="text-base">Search sessions</span>
       </div>
-      <button class="flex h-12 w-12 items-center justify-center !rounded-full border border-white/10 bg-[#18181b] text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)]">
-        <ion-icon name="options-outline" class="text-xl"></ion-icon>
+      <!-- <button class="flex h-12 w-12 items-center justify-center !rounded-full border border-white/10 bg-[#18181b] text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)]">
+        <ion-icon name="swap-vertical-outline"></ion-icon>
+      </button> -->
+      <button 
+        class="flex h-12 w-12 items-center justify-center !rounded-full border border-white/10 bg-[#18181b] text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)] transition-colors duration-150"
+        (click)="toggleSort()" [class.!border-[#7f22fe]]="true" [class.!text-[#7f22fe]]="sortBy === 'date-asc'">
+        <ion-icon [name]="sortBy === 'date-desc' ? 'arrow-down-outline' : 'arrow-up-outline'"></ion-icon>
       </button>
     </div>
     <!-- filter chips -->
     <div class="mx-4 mt-4 flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-      <button *ngFor="let split of availableSplits" class="shrink-0 !rounded-full border border-[#7f22fe] bg-[#7f22fe] !px-4 !py-3 text-base font-medium text-[#f5f3ff] shadow-[0_0_18px_oklch(0.541_0.281_293.009/.45)]">{{split}}</button>
-      <!-- <button class="shrink-0 !rounded-full border border-white/10 bg-[#18181b] !px-5 !py-3 text-base font-medium text-[#9f9fa9]">Cardio</button> -->
+      <button (click)="applyFilter('all')" [class.!bg-[#7f22fe]]="filterType === 'all'" [class.!border-[#7f22fe]]="filterType === 'all'" [class.shadow-none]="filterType === 'all'"
+        class="shrink-0 !rounded-full border border-white/10 bg-[#18181b] !px-4 !py-3 text-base font-medium text-[#f5f3ff] shadow-[0_0_18px_oklch(0.541_0.281_293.009/.45)]"
+      >
+        All
+      </button>
+      <button *ngFor="let split of availableSplits" (click)="applyFilter('split', split)" [class.!bg-[#7f22fe]]="selectedSplitFilter == split"
+        [class.!border-[#7f22fe]]="selectedSplitFilter == split" [class.shadow-none]="selectedSplitFilter == split"
+        class="shrink-0 !rounded-full border border-white/10 bg-[#18181b] !px-4 !py-3 text-base font-medium text-[#f5f3ff] shadow-[0_0_18px_oklch(0.541_0.281_293.009/.45)]"
+      >
+        {{split}}
+      </button>
     </div>
     
     <!-- Session feed -->
@@ -127,10 +141,9 @@
           </div>
         </div>  
         <div class="mt-4 flex flex-wrap gap-2">
-          <!-- <span class="rounded-full border border-white/10 bg-[#27272a] px-3 py-1.5 text-sm text-[#fafafa]">{{ exercise.numberOfSets }} * {{ exercise.exerciseName }}</span> -->
-          <span *ngFor="let exercise of session.exercises" #badge class="inline-block max-w-full whitespace-nowrap overflow-hidden rounded-full border border-white/10 bg-[#27272a] px-3 py-1.5 text-sm text-[#fafafa]"
+          <span *ngFor="let exercise of session.exercises" #badge class="flex items-center max-w-full whitespace-nowrap overflow-hidden rounded-full border border-white/10 bg-[#27272a] px-3 py-1.5 text-sm text-[#fafafa]"
             [class.text-blur-end]="badge.scrollWidth > badge.clientWidth">
-            {{ exercise.numberOfSets }} * {{ exercise.exerciseName }}
+            {{ exercise.numberOfSets }} <ion-icon class="px-1" name="close-outline"></ion-icon> {{ exercise.exerciseName }}
           </span>
         </div>
       </article>
