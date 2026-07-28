@@ -1,9 +1,11 @@
-import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiTimingService, ApiTiming } from '../services/timing.service';
 import { CacheService } from '../services/cache.service';
-import { ToastController } from '@ionic/angular';
+import { IonModal, ToastController, NavController } from '@ionic/angular';
 import { WorkoutService, workoutSession } from '../services/workoutSession.service';
+import { exercises } from '../data/exercises.data';
+import { OverlayEventDetail } from '@ionic/core/components';
 
 @Component({
   selector: 'app-profile-page',
@@ -13,6 +15,7 @@ import { WorkoutService, workoutSession } from '../services/workoutSession.servi
   standalone: false
 })
 export class ProfilePagePage implements OnInit {
+  @ViewChild(IonModal) modal!: IonModal;
   timings$!: Observable<ApiTiming[]>;
   isClearingCache = false;
 
@@ -21,13 +24,15 @@ export class ProfilePagePage implements OnInit {
   calendarDays: { date: number | null, level: number }[] = [];
   workoutSessions: workoutSession[] = [];
   isLoading = false;
+  exercises = exercises;
 
   constructor(
     private timingService: ApiTimingService,
     private cacheService: CacheService,
     private workoutService: WorkoutService,
     private toastController: ToastController,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private navCtrl: NavController,
   ) {}
 
   ngOnInit() {
@@ -137,5 +142,25 @@ export class ProfilePagePage implements OnInit {
         this.cdr.markForCheck();
       }
     });
+  }
+
+  cancel() {
+    this.modal.dismiss(null, 'cancel');
+  }
+
+
+  confirm() {
+    this.modal.dismiss( 'confirm');
+  }
+
+
+  goBack() {
+    this.navCtrl.back();
+  }
+
+
+  onWillDismiss(event: CustomEvent<OverlayEventDetail>) {
+    if (event.detail.role === 'confirm') {
+    }
   }
 }
