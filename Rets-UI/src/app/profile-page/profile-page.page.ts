@@ -4,8 +4,8 @@ import { ApiTimingService, ApiTiming } from '../services/timing.service';
 import { CacheService } from '../services/cache.service';
 import { IonModal, ToastController, NavController } from '@ionic/angular';
 import { WorkoutService, workoutSession } from '../services/workoutSession.service';
-import { exercises } from '../data/exercises.data';
 import { OverlayEventDetail } from '@ionic/core/components';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-profile-page',
@@ -15,7 +15,7 @@ import { OverlayEventDetail } from '@ionic/core/components';
   standalone: false
 })
 export class ProfilePagePage implements OnInit {
-  @ViewChild(IonModal) modal!: IonModal;
+  
   timings$!: Observable<ApiTiming[]>;
   isClearingCache = false;
 
@@ -24,7 +24,6 @@ export class ProfilePagePage implements OnInit {
   calendarDays: { date: number | null, level: number }[] = [];
   workoutSessions: workoutSession[] = [];
   isLoading = false;
-  exercises = exercises;
 
   constructor(
     private timingService: ApiTimingService,
@@ -33,6 +32,7 @@ export class ProfilePagePage implements OnInit {
     private toastController: ToastController,
     private cdr: ChangeDetectorRef,
     private navCtrl: NavController,
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -144,23 +144,7 @@ export class ProfilePagePage implements OnInit {
     });
   }
 
-  cancel() {
-    this.modal.dismiss(null, 'cancel');
-  }
-
-
-  confirm() {
-    this.modal.dismiss( 'confirm');
-  }
-
-
-  goBack() {
-    this.navCtrl.back();
-  }
-
-
-  onWillDismiss(event: CustomEvent<OverlayEventDetail>) {
-    if (event.detail.role === 'confirm') {
-    }
+  openExercisePage(){
+    this.router.navigateByUrl('/exer');
   }
 }

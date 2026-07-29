@@ -1,12 +1,11 @@
 <!-- Sidebar Menu -->
-<ion-menu contentId="main-content">
+<!-- <ion-menu contentId="main-content">
   <ion-header>
     <ion-toolbar>
       <ion-title>Menu</ion-title>
     </ion-toolbar>
   </ion-header>
   <ion-content class="ion-padding">
-    <!-- Sorting Section -->
     <ion-list-header>
       <ion-label>Sort By</ion-label>
     </ion-list-header>
@@ -23,25 +22,21 @@
       </ion-radio-group>
     </ion-list>
 
-    <!-- Filter Section -->
     <ion-list-header>
       <ion-label>Filter By</ion-label>
     </ion-list-header>
     <ion-list>
-      <!-- All Option -->
       <ion-item button (click)="applyFilter('all')">
         <ion-label>All</ion-label>
         <ion-icon name="checkmark" slot="end" *ngIf="filterType === 'all'"></ion-icon>
       </ion-item>
 
-      <!-- Filter by Split -->
       <ion-item>
         <ion-select label="Split" placeholder="Select Split" [value]="selectedSplitFilter" (ionChange)="applyFilter('split', $event.detail.value)">
            <ion-select-option *ngFor="let split of availableSplits" [value]="split">{{ split }}</ion-select-option>
         </ion-select>
       </ion-item>
 
-      <!-- Filter by Day -->
       <ion-item>
         <ion-select label="Day" placeholder="Select Day" [value]="selectedDayFilter" (ionChange)="applyFilter('day', $event.detail.value)">
           <ion-select-option value="Monday">Monday</ion-select-option>
@@ -56,7 +51,7 @@
 
     </ion-list>
   </ion-content>
-</ion-menu>
+</ion-menu> -->
 
 <div class="ion-page" id="main-content">
   <ion-header>

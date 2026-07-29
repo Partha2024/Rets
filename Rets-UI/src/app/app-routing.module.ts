@@ -12,10 +12,6 @@ const routes: Routes = [
   },
   {
     path: 'create-split',
-    loadChildren: () => import('./create-split/create-split.module').then( m => m.CreateSplitPageModule)
-  },
-  {
-    path: 'create-split',
     loadComponent: () => import('./create-split/create-split.page').then(m => m.CreateSplitPage)
   },
   {
@@ -41,6 +37,10 @@ const routes: Routes = [
   {
     path: 'reorder-exercises',
     loadChildren: () => import('./reorder-exercises/reorder-exercises.module').then( m => m.ReorderExercisesPageModule)
+  },
+  {
+    path: 'exercise-details',
+    loadChildren: () => import('./exercise-details/exercise-details.module').then( m => m.ExerciseDetailsPageModule)
   }
 ];
 @NgModule({

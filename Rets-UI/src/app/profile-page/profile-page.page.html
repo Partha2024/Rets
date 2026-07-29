@@ -19,7 +19,7 @@
 
 
   <!-- Carousal -->
-  <swiper-container class="min-h-[320px] px-4 pb-8" slides-per-view="1" space-between="12" pagination="true" [class.swiper-no-swiping]="isLoading">
+  <swiper-container class="min-h-[320px] px-4 pb-4" slides-per-view="1" space-between="12" pagination="true" [class.swiper-no-swiping]="isLoading">
 
     <!-- Activity Calendar -->
     <swiper-slide>
@@ -80,72 +80,21 @@
 
   <!-- Edit Exercises -->
   <div class="wrapper my-3">
-    <div id="open-edit-exercise-modal"
-      class="mx-4 flex items-center justify-center border border-white/10 bg-[#18181b] h-[50px] rounded-xl ion-activatable ripple-parent shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.08),0_18px_40px_rgba(0,0,0,0.45),0_0_30px_oklch(0.541_0.281_293.009/.12)]">
+    <div onClick="openExercisePage()" class="mx-4 px-3 flex items-center border-2 border-white/10 bg-[#18181b] h-[50px] rounded-xl ion-activatable ripple-parent">
       <ion-ripple-effect></ion-ripple-effect>
-      <ion-icon class="px-2" name="pencil-outline"></ion-icon>
-      Edit Exercises
+      <ion-icon slot="start" class="text-[#3880ff] pl-1 text-2xl"name="bicycle-outline"></ion-icon>
+      <ion-label class="font-lexend text-[#ffffff] ml-2">Edit Exercises</ion-label>
     </div>
   </div>
-  <ion-modal trigger="open-edit-exercise-modal" (willDismiss)="onWillDismiss($event)">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-buttons slot="start">
-            <ion-button (click)="goBack()"><ion-icon name="chevron-back-outline"></ion-icon></ion-button>
-          </ion-buttons>
-          <ion-title>Edit Exercises</ion-title>
-        </ion-toolbar>
-      </ion-header>
-      <ion-content class="py-3">
-        <div class="mt-4 flex items-center gap-3 px-4">
-          <div class="flex h-12 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[#18181b] px-4 text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)]">
-            <ion-icon name="search-outline" class="shrink-0 text-xl"></ion-icon>
-            <span class="text-base">Search sessions</span>
-          </div>
-          <!-- <button class="flex h-12 w-12 items-center justify-center !rounded-full border border-white/10 bg-[#18181b] text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)]">
-            <ion-icon name="swap-vertical-outline"></ion-icon>
-          </button> -->
-          <button
-            class="flex h-12 w-12 items-center justify-center !rounded-full border border-white/10 bg-[#18181b] text-[#9f9fa9] shadow-[0_0_0_1px_oklch(0.541_0.281_293.009/.06)] transition-colors duration-150"
-            [class.!border-[#7f22fe]]="true" >
-            <!-- <ion-icon [name]="sortBy === 'date-desc' ? 'arrow-down-outline' : 'arrow-up-outline'"></ion-icon> -->
-          </button>
-        </div>
-        <div *ngIf="exercises.length > 0; else loading" class="w-full py-3 transparent">
-          <div *ngFor="let exercise of exercises" class="px-3 mx-1 my-2 flex items-center justify-between ion-activatable ripple-parent rounded-rectangle">
-            <ion-ripple-effect></ion-ripple-effect>
-            <div lines="none" class="p-0 flex items-center" style="background-color: transparent;">
-              <ion-thumbnail slot="start" class="circle-thumb">
-                <img [src]="'./assets/exercises/' + exercise.exerciseImage" alt="{{ exercise.exerciseName }}" />
-              </ion-thumbnail>
-              <ion-label class="m-2 max-w-[70%]">
-                <h2 class="">{{ exercise.exerciseName }}</h2>
-                <!-- <p>{{ exercise.muscleGroup }}</p> -->
-              </ion-label>
-            </div>
-            <ion-icon name="chevron-forward-outline" class="text-lg"></ion-icon>
-          </div>
-        </div>
-        <ng-template #loading>
-          <div class="ion-padding text-center">
-            <ion-spinner name="circular" class=""></ion-spinner>
-          </div>
-        </ng-template>
-      </ion-content>
-    </ng-template>
-  </ion-modal>
-
 
   <!-- Stats for Nerds / API timings -->
   <div class="px-4 pb-12">
-    <ion-accordion-group class="rounded-xl border border-[#262626] overflow-hidden" style="background: transparent;">
-      <ion-accordion value="stats" style="background: transparent;">
-        <ion-item slot="header" lines="none" style="--background: #1a1919;">
-          <ion-icon name="hardware-chip-outline" slot="start" class="text-[#3880ff]"></ion-icon>
-          <ion-label class="font-lexend text-[#ffffff]">Stats for Nerds</ion-label>
+    <ion-accordion-group class="rounded-xl overflow-hidden" style="background: transparent;">
+      <ion-accordion value="stats" class="rounded-xl border-2 border-white/10" style="background: #18181b;">
+        <ion-item id="accordian-item" slot="header" lines="none" style="--background: #18181b; height: 50px; top: 3px;">
+          <ion-icon name="terminal-outline" slot="start" class="text-[#3880ff] text-2xl"></ion-icon>
+          <ion-label class="font-lexend text-[#ffffff] ml-2">Stats for Nerds</ion-label>
         </ion-item>
-        
         <div class="ion-padding" slot="content" style="background: #131313;">
           <ion-list style="background: transparent;" *ngIf="((timings$ | async)?.length || 0) > 0; else noSessions">
             <ion-card class="bg-[#1a1919] shadow-none mb-3 p-3 rounded-lg border border-[#262626]" *ngFor="let t of (timings$ | async)">
@@ -189,8 +138,3 @@
     </ion-accordion-group>
   </div>
 </ion-content>
-<!-- <ion-content *ngIf="isLoading">
-  <div class="ion-padding text-center">
-    <ion-spinner *ngIf="isLoading" name="dots" class=""></ion-spinner>
-  </div>
-</ion-content> -->

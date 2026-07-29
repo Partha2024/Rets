@@ -52,3 +52,25 @@ ion-card {
 .swiper-no-swiping::part(pagination) {
   display: none !important;
 }
+
+.ripple-parent {
+  position: relative;
+  overflow: hidden;
+}
+
+.circle-thumb {
+  min-width: 55px;
+  min-height: 55px;
+}
+
+.circle-thumb img {
+  border-radius: 50%;
+  object-fit: fill;
+  width: 100%;
+  height: 100%;
+}
+
+
+#accordian-item::after {
+  height: 50px;
+}
