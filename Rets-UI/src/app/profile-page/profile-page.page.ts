@@ -145,6 +145,7 @@ export class ProfilePagePage implements OnInit {
   }
 
   openExercisePage(){
-    this.router.navigateByUrl('/exer');
+    console.log("navigating to exercise page")
+    this.router.navigateByUrl('/exercise-details');
   }
 }

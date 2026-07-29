@@ -1,9 +1,6 @@
-import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild } from '@angular/core';
-import { IonModal, ToastController, NavController } from '@ionic/angular';
-import { OverlayEventDetail } from '@ionic/core/components';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { IonModal, NavController } from '@ionic/angular';
 import { exercises } from '../data/exercises.data';
-
 
 @Component({
   selector: 'app-exercise-details',
@@ -16,25 +13,16 @@ export class ExerciseDetailsPage implements OnInit {
   @ViewChild(IonModal) modal!: IonModal;
   exercises = exercises;
 
-
-  constructor() { }
+  constructor(
+    private navCtrl: NavController,
+  ) { }
 
   ngOnInit() {
-    console.log("eanflknfknaskl")
+    console.log("Exercise details initialized");
   }
 
-  cancel() {
-    this.modal.dismiss(null, 'cancel');
-  }
-
-
-  confirm() {
-    this.modal.dismiss( 'confirm');
-  }
-
-  onWillDismiss(event: CustomEvent<OverlayEventDetail>) {
-    if (event.detail.role === 'confirm') {
-    }
+  goBack() {
+    this.navCtrl.back();
   }
 
 }

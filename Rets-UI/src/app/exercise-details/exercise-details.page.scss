@@ -1,0 +1,36 @@
+.ripple-parent {
+  position: relative;
+  overflow: hidden;
+}
+
+.circle-thumb {
+  min-width: 55px;
+  min-height: 55px;
+}
+
+.circle-thumb img {
+  border-radius: 50%;
+  object-fit: fill;
+  width: 100%;
+  height: 100%;
+}
+
+ion-col {
+  // background-color: #135d54;
+  border: solid 1px #414141;
+  color: #dadada;
+  text-align: center;
+}
+
+.filter-icon {
+  position: relative;
+  top: 10px;
+  left: 10px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+ion-searchbar {
+  --background: transparent;
+  --box-shadow: none;
+}
