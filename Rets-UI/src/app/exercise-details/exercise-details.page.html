@@ -18,24 +18,84 @@
   <!-- Searchbar -->
   <div class="mt-4 flex items-center gap-3 px-4">
     <div class="flex h-12 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[#18181b] text-[#9f9fa9]">
-      <ion-searchbar class="custom "></ion-searchbar>
+      <ion-searchbar [debounce]="500" placeholder="Search Exercises" class="custom" (ionInput)="handleSearch($event)"></ion-searchbar>
     </div>
   </div>
 
   <!-- Exercise List -->
   <div *ngIf="exercises.length > 0; else loading" class="w-full py-3 transparent">
-    <div *ngFor="let exercise of exercises" class="px-3 mx-1 my-2 flex items-center justify-between ion-activatable ripple-parent         rounded-rectangle">
+    <div *ngFor="let exercise of results" [id]="'open-exercise-details-' + exercise.exerciseId" class="px-3 mx-1 my-2 flex items-center justify-between ion-activatable ripple-parent rounded-rectangle">
       <ion-ripple-effect></ion-ripple-effect>
-      <div lines="none" class="p-0 flex items-center" style="background-color: transparent;">
+      <div class="p-0 flex items-center" style="background-color: transparent;" (click)="handleExerciseClick(exercise.exerciseId)">
         <ion-thumbnail slot="start" class="circle-thumb">
           <img [src]="'./assets/exercises/' + exercise.exerciseImage" alt="{{ exercise.exerciseName }}" />
         </ion-thumbnail>
         <ion-label class="m-2 max-w-[70%]">
           <h2 class="">{{ exercise.exerciseName }}</h2>
-          <!-- <p>{{ exercise.muscleGroup }}</p> -->
         </ion-label>
       </div>
       <ion-icon name="chevron-forward-outline" class="text-lg"></ion-icon>
+      <ion-modal [trigger]="'open-exercise-details-' + exercise.exerciseId" (willPresent)="onWillPresent(exercise)" (willDismiss)="onWillDismiss($event)">
+        <ng-template>
+          <ion-header>
+            <ion-toolbar>
+              <ion-buttons slot="start" (click)="cancel()">
+                <ion-icon name="chevron-back" class="text-2xl text-[#3880ff]"></ion-icon>
+              </ion-buttons>
+              <ion-title class="contents">{{ exercise.exerciseName }}</ion-title>
+              <!-- <ion-buttons slot="end" (click)="confirm()">
+                <ion-icon name="checkmark-outline" class="text-2xl text-[#3880ff]"></ion-icon>
+              </ion-buttons> -->
+            </ion-toolbar>
+          </ion-header>
+          <ion-content class="ion-padding">
+            <ion-segment color="tertiary" value="tertiary" class="h-[40px] mb-2">
+              <ion-segment-button value="tertiary" content-id="info">
+                <ion-label>Info</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="segment" content-id="edit">
+                <ion-label>Edit</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+            <ion-segment-view class="h-max">
+              <ion-segment-content id="info">
+                <div class="border-2 border-white/10 rounded-2xl p-3">
+                  <p class="text-gray-400 text-base">Exercise Details</p>
+                  <h2>{{ exercise.exerciseName }}</h2>
+                  <div class="chip-container inline">
+                    <ion-chip class="mr-1 mb-1 px-3 py-2 rounded-full">{{ exercise.muscleGroup }}</ion-chip>
+                    <ion-chip class="mr-1 mb-1 px-3 py-2 rounded-full">{{ exercise.primaryMuscle }}</ion-chip>
+                    <ion-chip class="mr-1 mb-1 px-3 py-2 rounded-full">{{ exercise.exerciseType }}</ion-chip>
+                  </div>
+                </div>
+              </ion-segment-content>
+              <ion-segment-content id="edit" class="">
+                <div class="container flex flex-col" style="height: 80vh; justify-content: space-between;">
+                  <div class="input-wrapper">
+                    <ion-input color="danger" label="Exercise Name" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.exerciseName"></ion-input>
+                    <ion-input label="Muscle Group" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.muscleGroup"></ion-input>
+                    <ion-input label="Primary Muscle" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.primaryMuscle"></ion-input>
+                    <ion-input label="Exercise Type" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.exerciseType"></ion-input>
+                    <ion-select label="Calculation Type" label-placement="stacked" [(ngModel)]="editableExercise.weightCalculationType">
+                      <ion-select-option value="PER_SIDE_BARBELL">PER_SIDE_BARBELL</ion-select-option>
+                      <ion-select-option value="PER_HAND_DUMBBELL">PER_HAND_DUMBBELL</ion-select-option>
+                      <ion-select-option value="MACHINE_STACK">MACHINE_STACK</ion-select-option>
+                      <ion-select-option value="REPS_ONLY">REPS_ONLY</ion-select-option>
+                      <ion-select-option value="TIME_HOLD">TIME_HOLD</ion-select-option>
+                    </ion-select>
+                  </div>
+                  <div class="w-full flex justify-center">
+                    <ion-button class="rounded-2xl" style="width: 95%;" (click)="saveEditChanges()">Save</ion-button>
+                  </div>
+                </div>
+              </ion-segment-content>
+            </ion-segment-view>
+            <!-- <div id="workout-gif" class="flex justify-center items-center my-[14px]">
+              <img class="rounded-2xl" [src]="'./assets/exercisesGif/' + exercise.exerciseId + '.gif' " alt="{{ exercise.exerciseName }}" width="300" height="200">
+            </div> -->
+          </ion-content>
+        </ng-template>
+      </ion-modal>
     </div>
   </div>
   <ng-template #loading>

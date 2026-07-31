@@ -5,6 +5,7 @@ export enum WeightCalculationType {
   REPS_ONLY = 'REPS_ONLY',
   TIME_HOLD = 'TIME_HOLD',
 }
+
 export interface Exercise {
   exerciseId: string;
   exerciseName: string;
