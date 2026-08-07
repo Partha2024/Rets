@@ -41,7 +41,15 @@ const routes: Routes = [
   {
     path: 'exercise-details',
     loadChildren: () => import('./exercise-details/exercise-details.module').then( m => m.ExerciseDetailsPageModule)
+  },
+  {
+    path: 'water-reminder',
+    loadChildren: () => import('./water-reminder/water-reminder.module').then( m => m.WaterReminderPageModule)
+  },  {
+    path: 'water-reminder',
+    loadChildren: () => import('./water-reminder/water-reminder.module').then( m => m.WaterReminderPageModule)
   }
+
 ];
 @NgModule({
   imports: [
