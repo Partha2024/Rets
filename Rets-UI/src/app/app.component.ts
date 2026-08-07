@@ -1,4 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { WaterReminder } from './services/water-reminder';
+
+
 
 @Component({
   selector: 'app-root',
@@ -8,5 +11,5 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  constructor() {}
+  constructor( private WaterReminder: WaterReminder ) {}
 }
