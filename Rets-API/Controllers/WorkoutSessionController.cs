@@ -364,6 +364,7 @@ namespace Rets_API.Controllers
               existingLog.ExerciseId = requestedLog.ExerciseId;
               existingLog.SetNumber = requestedLog.SetNumber;
               existingLog.Reps = requestedLog.Reps;
+              _context.Entry(existingLog).Property(x => x.Reps).IsModified = true;
               existingLog.Weight = requestedLog.Weight;
               existingLog.TimeInSeconds = requestedLog.TimeInSeconds;
             }
