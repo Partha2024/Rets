@@ -280,144 +280,148 @@ namespace Rets_API.Controllers
     int sessionId,
     [FromBody] UpdateWorkoutSessionDto sessionDto)
     {
-      await using var transaction = await _context.Database.BeginTransactionAsync();
-
-      try
+      var strategy = _context.Database.CreateExecutionStrategy();
+      return await strategy.ExecuteAsync(async () =>
       {
-        var workoutSession = await _context.WorkoutSessions
-            .Include(ws => ws.ExerciseLogs)
-            .FirstOrDefaultAsync(ws => ws.SessionId == sessionId);
+        await using var transaction = await _context.Database.BeginTransactionAsync();
 
-        if (workoutSession == null)
+        try
         {
-          return NotFound(new
+          var workoutSession = await _context.WorkoutSessions
+              .Include(ws => ws.ExerciseLogs)
+              .FirstOrDefaultAsync(ws => ws.SessionId == sessionId);
+
+          if (workoutSession == null)
           {
-            message = $"Workout Session with ID {sessionId} not found."
-          });
-        }
-
-        var requestedLogs = sessionDto.ExerciseLogs;
-
-        // Validate ExerciseIds
-        var exerciseIds = requestedLogs
-            .Where(log => !string.IsNullOrEmpty(log.ExerciseId))
-            .Select(log => log.ExerciseId!)
-            .Distinct()
-            .ToList();
-
-        var validSplitExercises = await _context.SplitExercises
-            .Where(se =>
-                se.SplitId == workoutSession.SplitId &&
-                exerciseIds.Contains(se.ExerciseId))
-            .Select(se => se.ExerciseId)
-            .ToListAsync();
-
-        var invalidExerciseIds = exerciseIds
-            .Except(validSplitExercises)
-            .ToList();
-
-        if (invalidExerciseIds.Any())
-        {
-          return BadRequest(new
-          {
-            message = "One or more exercises do not belong to this workout split.",
-            exerciseIds = invalidExerciseIds
-          });
-        }
-
-        // Validate LogIds
-        var existingLogs = workoutSession.ExerciseLogs.ToList();
-
-        var existingLogIds = existingLogs
-            .Select(log => log.LogId)
-            .ToHashSet();
-
-        var requestedLogIds = requestedLogs
-            .Where(log => log.LogId.HasValue)
-            .Select(log => log.LogId!.Value)
-            .ToHashSet();
-
-        var invalidLogIds = requestedLogIds
-            .Except(existingLogIds)
-            .ToList();
-
-        if (invalidLogIds.Any())
-        {
-          return BadRequest(new
-          {
-            message = "One or more LogIds do not belong to this workout session.",
-            logIds = invalidLogIds
-          });
-        }
-
-        // UPDATE existing logs / INSERT new logs
-        foreach (var requestedLog in requestedLogs)
-        {
-          if (requestedLog.LogId.HasValue)
-          {
-            var existingLog = existingLogs
-                .First(log => log.LogId == requestedLog.LogId.Value);
-
-            existingLog.ExerciseId = requestedLog.ExerciseId;
-            existingLog.SetNumber = requestedLog.SetNumber;
-            existingLog.Reps = requestedLog.Reps;
-            existingLog.Weight = requestedLog.Weight;
-            existingLog.TimeInSeconds = requestedLog.TimeInSeconds;
-          }
-          else
-          {
-            // workoutSession.ExerciseLogs.Add(new ExerciseLog
-            // {
-            //   ExerciseId = requestedLog.ExerciseId,
-            //   SetNumber = requestedLog.SetNumber,
-            //   Reps = requestedLog.Reps,
-            //   Weight = requestedLog.Weight,
-            //   TimeInSeconds = requestedLog.TimeInSeconds
-            // });
-            _context.ExerciseLogs.Add(new ExerciseLog
+            return NotFound(new
             {
+              message = $"Workout Session with ID {sessionId} not found."
+            });
+          }
+
+          var requestedLogs = sessionDto.ExerciseLogs;
+
+          // Validate ExerciseIds
+          var exerciseIds = requestedLogs
+              .Where(log => !string.IsNullOrEmpty(log.ExerciseId))
+              .Select(log => log.ExerciseId!)
+              .Distinct()
+              .ToList();
+
+          var validSplitExercises = await _context.SplitExercises
+              .Where(se =>
+                  se.SplitId == workoutSession.SplitId &&
+                  exerciseIds.Contains(se.ExerciseId))
+              .Select(se => se.ExerciseId)
+              .ToListAsync();
+
+          var invalidExerciseIds = exerciseIds
+              .Except(validSplitExercises)
+              .ToList();
+
+          if (invalidExerciseIds.Any())
+          {
+            return BadRequest(new
+            {
+              message = "One or more exercises do not belong to this workout split.",
+              exerciseIds = invalidExerciseIds
+            });
+          }
+
+          // Validate LogIds
+          var existingLogs = workoutSession.ExerciseLogs.ToList();
+
+          var existingLogIds = existingLogs
+              .Select(log => log.LogId)
+              .ToHashSet();
+
+          var requestedLogIds = requestedLogs
+              .Where(log => log.LogId.HasValue)
+              .Select(log => log.LogId!.Value)
+              .ToHashSet();
+
+          var invalidLogIds = requestedLogIds
+              .Except(existingLogIds)
+              .ToList();
+
+          if (invalidLogIds.Any())
+          {
+            return BadRequest(new
+            {
+              message = "One or more LogIds do not belong to this workout session.",
+              logIds = invalidLogIds
+            });
+          }
+
+          // UPDATE existing logs / INSERT new logs
+          foreach (var requestedLog in requestedLogs)
+          {
+            if (requestedLog.LogId.HasValue)
+            {
+              var existingLog = existingLogs
+                  .First(log => log.LogId == requestedLog.LogId.Value);
+
+              existingLog.ExerciseId = requestedLog.ExerciseId;
+              existingLog.SetNumber = requestedLog.SetNumber;
+              existingLog.Reps = requestedLog.Reps;
+              existingLog.Weight = requestedLog.Weight;
+              existingLog.TimeInSeconds = requestedLog.TimeInSeconds;
+            }
+            else
+            {
+              // workoutSession.ExerciseLogs.Add(new ExerciseLog
+              // {
+              //   ExerciseId = requestedLog.ExerciseId,
+              //   SetNumber = requestedLog.SetNumber,
+              //   Reps = requestedLog.Reps,
+              //   Weight = requestedLog.Weight,
+              //   TimeInSeconds = requestedLog.TimeInSeconds
+              // });
+              _context.ExerciseLogs.Add(new ExerciseLog
+              {
                 SessionId = sessionId,
                 ExerciseId = requestedLog.ExerciseId,
                 SetNumber = requestedLog.SetNumber,
                 Reps = requestedLog.Reps,
                 Weight = requestedLog.Weight,
                 TimeInSeconds = requestedLog.TimeInSeconds
-            });
+              });
+            }
           }
+
+          // DELETE logs removed from the request
+          var logsToDelete = existingLogs
+              .Where(log => !requestedLogIds.Contains(log.LogId))
+              .ToList();
+
+          _context.ExerciseLogs.RemoveRange(logsToDelete);
+
+          await _context.SaveChangesAsync();
+          await transaction.CommitAsync();
+
+          // Invalidate caches
+          await _cacheService.RemoveAsync($"WorkoutSession_{sessionId}");
+          await _cacheService.RemoveAsync("WorkoutSessions");
+          await _cacheService.RemoveAsync(
+              $"LastWorkoutSession_{workoutSession.SplitId}");
+
+          return Ok(new
+          {
+            message = "Workout Session updated successfully.",
+            sessionId
+          });
         }
-
-        // DELETE logs removed from the request
-        var logsToDelete = existingLogs
-            .Where(log => !requestedLogIds.Contains(log.LogId))
-            .ToList();
-
-        _context.ExerciseLogs.RemoveRange(logsToDelete);
-
-        await _context.SaveChangesAsync();
-        await transaction.CommitAsync();
-
-        // Invalidate caches
-        await _cacheService.RemoveAsync($"WorkoutSession_{sessionId}");
-        await _cacheService.RemoveAsync("WorkoutSessions");
-        await _cacheService.RemoveAsync(
-            $"LastWorkoutSession_{workoutSession.SplitId}");
-
-        return Ok(new
+        catch (Exception ex)
         {
-          message = "Workout Session updated successfully.",
-          sessionId
-        });
-      }
-      catch (Exception ex)
-      {
-        await transaction.RollbackAsync();
+          await transaction.RollbackAsync();
 
-        return StatusCode(500, new
-        {
-          message = "An error occurred while updating the workout session.",
-          error = ex.Message
-        });
-      }
+          return StatusCode(500, new
+          {
+            message = "An error occurred while updating the workout session.",
+            error = ex.Message
+          });
+        }
+      });
     }
 
   }
