@@ -1,0 +1,153 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <!-- <ion-icon name="chevron-back-outline"></ion-icon> -->
+        Discard
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ splitName }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="updateWorkout()"> Update </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<div *ngIf="isLoading" class="h-full flex items-center justify-center">
+  <ion-spinner id="start-workout-loading" *ngIf="isLoading" name="circular"></ion-spinner>
+</div>
+<ion-content [fullscreen]="true" *ngIf="!isLoading">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list class="mt-6 min-h-[90vh]">
+    <ion-card class="bg-transparent mx-0 my-4" *ngFor="let exercise of selectedExercises; let j = index">
+      <!-- Card Header -->
+      <ion-card-header class="p-0">
+        <ion-item lines="none" class="p-0">
+          <ion-thumbnail slot="start" class="circle-thumb">
+            <img [src]="'./assets/exercises/' + exercise.exerciseImage" alt="{{ exercise.exerciseImage }}" />
+          </ion-thumbnail>
+          <ion-label class="ml-3">
+            <h2>
+              {{ exercise.exerciseName }}
+            </h2>
+          </ion-label>
+          <!-- <ion-icon [id]="'open-action-sheet-' + j" name="ellipsis-vertical" class="more-icon relative right-[-5px] text-base"></ion-icon>
+          <ion-action-sheet
+            [trigger]="'open-action-sheet-' + j"
+            [buttons]="getActionSheetButtons(exercise.exerciseId)"
+            (didDismiss)="editActionHandler($event, exercise.exerciseId)"
+          ></ion-action-sheet> -->
+        </ion-item>
+      </ion-card-header>
+      <!-- Card Content -->
+      <ion-card-content class="workout-session-content">
+        <!-- Table Label -->
+        <div class="labels my-1 flex justify-around items-center text-base text-center p-4">
+          <div class="setNumber w-7 text-center">SET</div>
+          <div class="weight w-[60px] text-center" *ngIf="exercise.exerciseType === 'Weighted Reps'">WEIGHT</div>
+          <div class="reps w-[60px] text-center" *ngIf="exercise.exerciseType === 'Bodyweight Reps' || exercise.exerciseType === 'Weighted Reps'">REPS</div>
+          <div class="reps w-[60px] text-center" *ngIf="exercise.exerciseType === 'Bodyweight Timed'">Time</div>
+          <div class="w-6 flex align-middle text-center">
+            <ion-icon name="checkmark-outline" class="text-[24px]"></ion-icon>
+          </div>
+        </div>
+        <!-- Dynamic Rows -->
+        <ion-list>
+          <ion-item-sliding *ngFor="let item of lastSessionData[exercise.exerciseId]; let i = index">
+            <ion-item lines="none" [attr.color]="i % 2 == 0 ? 'light' : null" class="inputContainer h-[50px]">
+              <div class="flex items-center justify-around w-full h-[51px] px-0">
+                <!-- Set number -->
+                <div class="setNumber w-7 text-center text-white">
+                  <ion-input [readonly]="true" [value]="i + 1"></ion-input>
+                </div>
+                <div class="weight w-[60px] text-center text-white" *ngIf="exercise.exerciseType === 'Weighted Reps'">
+                  <ion-input type="number" (ionInput)="limitLength($event, 4)" (ngModelChange)="checkSetCompletion(exercise.exerciseId, i, exercise.exerciseType)" aria-label="Number input" [(ngModel)]="setInputs[exercise.exerciseId][i].weight"></ion-input>
+                </div>
+                <!-- Reps -->
+                <div class="weight w-[60px] text-center text-white" *ngIf="exercise.exerciseType === 'Bodyweight Reps' || exercise.exerciseType === 'Weighted Reps'">
+                  <ion-input (ionInput)="limitLength($event, 2)" (ngModelChange)="checkSetCompletion(exercise.exerciseId, i, exercise.exerciseType)" aria-label="Number input" type="number" [(ngModel)]="setInputs[exercise.exerciseId][i].reps"></ion-input>
+                </div>
+                <!-- Time -->
+                <div class="reps w-[60px] text-center text-white" *ngIf="exercise.exerciseType === 'Bodyweight Timed'">
+                  <ion-input (ionInput)="limitLength($event, 4)" (ngModelChange)="checkSetCompletion(exercise.exerciseId, i, exercise.exerciseType)" aria-label="Number input" type="number" [(ngModel)]="setInputs[exercise.exerciseId][i].time"></ion-input>
+                </div>
+                <div>
+                  <ion-checkbox slot="end" class="w-6" [(ngModel)]="setInputs[exercise.exerciseId][i].completed"></ion-checkbox>
+                </div>
+              </div>
+            </ion-item>
+            <ion-item-options class="h-[43px] mt-[1px]">
+              <ion-item-option (click)="deleteSet(i, exercise.exerciseId)" color="danger" class="w-12 text-xl">
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </ion-list>
+        <!-- Add Set Button -->
+        <ion-button expand="block" size="small" class="m-4 h-[45px] text-base" style="--border-radius: 12px" color="light" 
+          (click)="addMoreSets(exercise.exerciseId)">
+          <ion-icon class="mr-2" name="add-outline"></ion-icon>
+          Add Set
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Add Exercise and Discard Workout Buttons -->
+    <div class="flex justify-evenly items-center mb-4">
+      <!-- add exercise button -->
+      <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+        <ion-fab-button id="add-exercise-modal">
+          <ion-icon name="add"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+      <ion-modal #addExerciseModal [backdropDismiss]="false" trigger="add-exercise-modal" (willPresent)="onModalWillPresent()" (willDismiss)="onWillDismiss($event)">
+        <ng-template>
+          <ion-header>
+            <ion-toolbar class="!pt-[10px]">
+              <ion-buttons slot="start">
+                <ion-button (click)="cancel()">Cancel</ion-button>
+              </ion-buttons>
+              <ion-title>Add Exercise</ion-title>
+              <ion-buttons slot="end">
+                <ion-button (click)="confirm()" [strong]="true"><ion-icon name="checkmark-outline"></ion-icon></ion-button>
+              </ion-buttons>
+            </ion-toolbar>
+          </ion-header>
+          <ion-content [fullscreen]="true" class="">            
+            <ion-searchbar
+              [(ngModel)]="searchQuery"
+              placeholder="Search exercises"
+              debounce="200">
+            </ion-searchbar>
+            <ion-list *ngIf="exercises.length > 0; else loading" id="add-new-exercise" >
+              <ion-card *ngFor="let exercise of filteredExercises" class="mx-0 my-3">
+                <ion-item lines="none" class="">
+                  <ion-thumbnail slot="start" class="circle-thumb"               >
+                    <img [src]="'./assets/exercises/' + exercise.exerciseImage" alt="{{ exercise.exerciseName }}" />
+                  </ion-thumbnail>
+                  <ion-label class="mx-3">
+                    <h2>{{ exercise.exerciseName }}</h2>
+                    <p>{{ exercise.muscleGroup }}</p>
+                  </ion-label>
+                  <ion-checkbox
+                    slot="end"
+                    [checked]="isSelected(exercise.exerciseId)"
+                    (ionChange)="toggleExerciseSelection(exercise.exerciseId)">
+                  </ion-checkbox>
+                </ion-item>
+              </ion-card>
+            </ion-list>
+            <ng-template #loading>
+              <div class="ion-padding text-center">
+                <ion-spinner name="circular" class=""></ion-spinner>
+              </div>
+            </ng-template>
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+    </div>
+  </ion-list>
+</ion-content>  

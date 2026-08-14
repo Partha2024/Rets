@@ -10,15 +10,15 @@ const routes: Routes = [
     children: [
       {
         path: 'homepage',
-        loadChildren: () => import('../home-page/home-page.module').then(m => m.HomePagePageModule)
+        loadChildren: () => import('../Home/home-page/home-page.module').then(m => m.HomePagePageModule)
       },
       {
         path: 'splits',
-        loadChildren: () => import('../splits-page/splits-page.module').then(m => m.SplitsPagePageModule)
+        loadChildren: () => import('../Split/splits-page/splits-page.module').then(m => m.SplitsPagePageModule)
       },
       {
         path: 'profile',
-        loadChildren: () => import('../profile-page/profile-page.module').then(m => m.ProfilePagePageModule)
+        loadChildren: () => import('../Profile/profile-page/profile-page.module').then(m => m.ProfilePagePageModule)
       },
       {
         path: '',

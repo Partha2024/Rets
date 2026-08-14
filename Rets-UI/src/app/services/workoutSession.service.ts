@@ -24,6 +24,13 @@ export interface workoutSession {
   exerciseLogs: ExerciseLog[];
 }
 
+export interface EditWorkoutSession {
+  sessionId: number;
+  splitId: number;
+  startTime: string;
+  exerciseLogs: WorkoutExerciseLog[];
+}
+
 export interface lastWorkoutSession {
   sessionId?: number;
   splitId: number;
@@ -31,31 +38,28 @@ export interface lastWorkoutSession {
   startTime: string;
 }
 
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class WorkoutService {
-//   private apiUrl = `${environment.apiUrl}/api/WorkoutSession`;
+export interface WorkoutExerciseLog {
+  logId: number;
+  exerciseId: string;
+  exerciseName: string;
+  setNumber: number;
+  reps?: number | null;
+  weight?: number | null;
+  timeInSeconds?: number | null;
+}
 
-//   constructor(private http: HttpClient) {}
+export interface UpdateWorkoutSessionDto {
+  exerciseLogs: UpdateExerciseLogDto[];
+}
 
-//   createWorkoutSession(workoutPayload: any): Observable<any> {
-//     return this.http.post(`${this.apiUrl}/createSession`, workoutPayload);
-//   }
-
-//   getWorkoutSessions(): Observable<workoutSession[]> {
-//     return this.http.get<workoutSession[]>(`${this.apiUrl}/getAllWorkoutSessions`);
-//   }
-
-//   getLastSessionBySplitId(splitId: number): Observable<lastWorkoutSession> {
-//     return this.http.get<lastWorkoutSession>(`${this.apiUrl}/getLastWorkoutSession/${splitId}`);
-//   }
-
-//   deleteWorkoutSession(sessionId: number): Observable<any> {
-//     return this.http.delete(`${this.apiUrl}/deleteWorkoutSession/${sessionId}`);
-//   }
-
-// }
+export interface UpdateExerciseLogDto {
+  logId?: number | null;
+  exerciseId: string;
+  setNumber: number;
+  reps?: number | null;
+  weight?: number | null;
+  timeInSeconds?: number | null;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -98,6 +102,19 @@ export class WorkoutService {
   deleteWorkoutSession(sessionId: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/deleteWorkoutSession/${sessionId}`).pipe(
       tap(() => { this.refreshWorkoutSessions(); })
+    );
+  }
+
+  getWorkoutSession(sessionId: number): Observable<EditWorkoutSession> {
+    return this.http.get<EditWorkoutSession>(
+      `${this.apiUrl}/getWorkoutSession/${sessionId}`
+    );
+  }
+
+  updateWorkoutSession(sessionId: number, payload: UpdateWorkoutSessionDto): Observable<any> {
+    return this.http.patch(
+      `${this.apiUrl}/updateWorkoutSession/${sessionId}`,
+      payload
     );
   }
 }

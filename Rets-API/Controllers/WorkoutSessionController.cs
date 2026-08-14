@@ -103,7 +103,7 @@ namespace Rets_API.Controllers
 
     private async Task<object?> GetLastSessionFromDb(int splitId)
     {
-#pragma warning disable CS8602 // Dereference of a possibly null reference.
+      #pragma warning disable CS8602 // Dereference of a possibly null reference.
       return await _context.WorkoutSessions
           .Where(ws => ws.SplitId == splitId)
           .OrderByDescending(ws => ws.StartTime)
@@ -276,9 +276,7 @@ namespace Rets_API.Controllers
     }
 
     [HttpPatch("updateWorkoutSession/{sessionId}")]
-    public async Task<IActionResult> UpdateWorkoutSession(
-    int sessionId,
-    [FromBody] UpdateWorkoutSessionDto sessionDto)
+    public async Task<IActionResult> UpdateWorkoutSession(int sessionId, [FromBody] UpdateWorkoutSessionDto sessionDto)
     {
       var strategy = _context.Database.CreateExecutionStrategy();
       return await strategy.ExecuteAsync(async () =>
@@ -401,11 +399,9 @@ namespace Rets_API.Controllers
           await transaction.CommitAsync();
 
           // Invalidate caches
-          await _cacheService.RemoveAsync($"WorkoutSession_{sessionId}");
           await _cacheService.RemoveAsync("WorkoutSessions");
-          await _cacheService.RemoveAsync(
-              $"LastWorkoutSession_{workoutSession.SplitId}");
-
+          await _cacheService.RemoveAsync($"WorkoutSession_{sessionId}");
+          await _cacheService.RemoveAsync($"LastWorkoutSession_{workoutSession.SplitId}");
           return Ok(new
           {
             message = "Workout Session updated successfully.",
