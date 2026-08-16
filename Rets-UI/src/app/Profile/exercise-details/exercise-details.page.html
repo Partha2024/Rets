@@ -10,10 +10,77 @@
 <ion-content class="py-3" [fullscreen]="true" fixed-slot-placement="before">
 
   <ion-fab horizontal="end" vertical="bottom" slot="fixed">
-    <ion-fab-button>
+    <ion-fab-button id="new-exercise-modal">
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
+  <!-- //New Exercise Modal -->
+  <ion-modal trigger='new-exercise-modal'>
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start" (click)="cancel()" class="text-[#3880ff]">Cancel</ion-buttons>
+          <ion-title class="contents">New Exercise</ion-title>
+          <ion-buttons slot="end" (click)="addNewExercise()" class="text-[#3880ff]">Save</ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div class="container flex flex-col" style="height: 80vh; justify-content: space-between;">
+          <div class="input-wrapper">
+            <ion-input color="danger" label="Exercise Name" labelPlacement="stacked" placeholder="Enter Exercise Name" [(ngModel)]="newExercise.exerciseName"></ion-input>
+            <ion-select label="Muscle Group" placeholder="Select Muscle Group" label-placement="stacked" [(ngModel)]="newExercise.muscleGroup">
+              <ion-select-option value="Chest">Chest</ion-select-option>
+              <ion-select-option value="Shoulders">Shoulders</ion-select-option>
+              <ion-select-option value="Back">Back</ion-select-option>
+              <ion-select-option value="Forearms">Forearms</ion-select-option>
+              <ion-select-option value="Biceps">Biceps</ion-select-option>
+              <ion-select-option value="Triceps">Triceps</ion-select-option>
+              <ion-select-option value="Core">Core</ion-select-option>
+              <ion-select-option value="Legs">Legs</ion-select-option>
+              <ion-select-option value="Other">Other</ion-select-option>
+            </ion-select>	
+            <ion-select label="Primary Muscle" placeholder="Select Primary Muscle" label-placement="stacked" [(ngModel)]="newExercise.primaryMuscle">
+              <ion-select-option value="Upper Chest">Upper Chest</ion-select-option>
+              <ion-select-option value="Mid Chest">Mid Chest</ion-select-option>
+              <ion-select-option value="Lower Chest">Lower Chest</ion-select-option>
+              <ion-select-option value="Front Delts (Anterior)">Front Delts (Anterior)</ion-select-option>
+              <ion-select-option value="Side Delts (Lateral)">Side Delts (Lateral)</ion-select-option>
+              <ion-select-option value="Rear Delts (Posterior)">Rear Delts (Posterior)</ion-select-option>
+              <ion-select-option value="Lats (Latissimus Dorsi)">Lats (Latissimus Dorsi)</ion-select-option>
+              <ion-select-option value="Traps (Trapezius)">Traps (Trapezius)</ion-select-option>
+              <ion-select-option value="Rhomboids (Middle Back)">Rhomboids (Middle Back)</ion-select-option>
+              <ion-select-option value="Forearms">Forearms</ion-select-option>
+              <ion-select-option value="Biceps – Long Head">Biceps – Long Head</ion-select-option>
+              <ion-select-option value="Biceps – Short Head">Biceps – Short Head</ion-select-option>
+              <ion-select-option value="Brachialis">Brachialis</ion-select-option>
+              <ion-select-option value="Triceps – Long Head">Triceps – Long Head</ion-select-option>
+              <ion-select-option value="Triceps – Lateral Head">Triceps – Lateral Head</ion-select-option>
+              <ion-select-option value="Triceps – Triceps Brachii">Triceps – Triceps Brachii</ion-select-option>
+              <ion-select-option value="Abs (Rectus Abdominis)">Abs (Rectus Abdominis)</ion-select-option>
+              <ion-select-option value="Quads">Quads</ion-select-option>
+              <ion-select-option value="Hamstrings">Hamstrings</ion-select-option>
+              <ion-select-option value="Calves - Soleus">Calves - Soleus</ion-select-option>
+              <ion-select-option value="Calves - Gastrocnemius">Calves - Gastrocnemius</ion-select-option>
+              <ion-select-option value="Other">Other</ion-select-option>
+            </ion-select>	
+            <ion-select label="Exercise Type" placeholder="Select Exercise Type" label-placement="stacked" [(ngModel)]="newExercise.exerciseType">
+              <ion-select-option value="Bodyweight Reps">Bodyweight Reps</ion-select-option>
+              <ion-select-option value="Weighted Reps">Weighted Reps</ion-select-option>
+              <ion-select-option value="Isolation Weight">Isolation Weight</ion-select-option>
+              <ion-select-option value="Bodyweight Timed">Bodyweight Timed</ion-select-option>
+            </ion-select>
+            <ion-select label="Calculation Type" placeholder="Select Weight Calculation Type" label-placement="stacked" [(ngModel)]="newExercise.weightCalculationType">
+              <ion-select-option value="PER_SIDE_BARBELL">PER_SIDE_BARBELL</ion-select-option>
+              <ion-select-option value="PER_HAND_DUMBBELL">PER_HAND_DUMBBELL</ion-select-option>
+              <ion-select-option value="MACHINE_STACK">MACHINE_STACK</ion-select-option>
+              <ion-select-option value="REPS_ONLY">REPS_ONLY</ion-select-option>
+              <ion-select-option value="TIME_HOLD">TIME_HOLD</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 
   <!-- Searchbar -->
   <div class="mt-4 flex items-center gap-3 px-4">
@@ -35,6 +102,8 @@
         </ion-label>
       </div>
       <ion-icon name="chevron-forward-outline" class="text-lg"></ion-icon>
+
+      <!-- // Exercise Details Modal -->
       <ion-modal [trigger]="'open-exercise-details-' + exercise.exerciseId" (willPresent)="onWillPresent(exercise)" (willDismiss)="onWillDismiss($event)">
         <ng-template>
           <ion-header>
@@ -43,22 +112,22 @@
                 <ion-icon name="chevron-back" class="text-2xl text-[#3880ff]"></ion-icon>
               </ion-buttons>
               <ion-title class="contents">{{ exercise.exerciseName }}</ion-title>
-              <!-- <ion-buttons slot="end" (click)="confirm()">
-                <ion-icon name="checkmark-outline" class="text-2xl text-[#3880ff]"></ion-icon>
-              </ion-buttons> -->
+              <ion-buttons slot="end" (click)="presentDeleteAlert(exercise.exerciseId)">
+                <ion-icon name="trash-outline" class="text-2xl text-[#eb445a]"></ion-icon>
+              </ion-buttons>
             </ion-toolbar>
           </ion-header>
           <ion-content class="ion-padding">
             <ion-segment color="tertiary" value="tertiary" class="h-[40px] mb-2">
-              <ion-segment-button value="tertiary" content-id="info">
+              <!-- <ion-segment-button value="tertiary" content-id="info">
                 <ion-label>Info</ion-label>
-              </ion-segment-button>
+              </ion-segment-button> -->
               <ion-segment-button value="segment" content-id="edit">
                 <ion-label>Edit</ion-label>
               </ion-segment-button>
             </ion-segment>
             <ion-segment-view class="h-max">
-              <ion-segment-content id="info">
+              <!-- <ion-segment-content id="info">
                 <div class="border-2 border-white/10 rounded-2xl p-3">
                   <p class="text-gray-400 text-base">Exercise Details</p>
                   <h2>{{ exercise.exerciseName }}</h2>
@@ -68,7 +137,7 @@
                     <ion-chip class="mr-1 mb-1 px-3 py-2 rounded-full">{{ exercise.exerciseType }}</ion-chip>
                   </div>
                 </div>
-              </ion-segment-content>
+              </ion-segment-content> -->
               <ion-segment-content id="edit" class="">
                 <div class="container flex flex-col" style="height: 80vh; justify-content: space-between;">
                   <div class="input-wrapper">

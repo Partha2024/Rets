@@ -84,47 +84,57 @@ namespace Rets_API.Controllers
     }
 
     [HttpPost]
-    public async Task<ActionResult<Exercise>> CreateExercise(Exercise exercise)
+    public async Task<ActionResult<Exercise>> CreateExercise(CreateExerciseRequest request)
     {
       var existingIds = await _context.Exercises
         .Select(e => e.ExerciseId)
         .ToListAsync();
 
-      var maxId = existingIds
-        .Where(id => int.TryParse(id, out _))
-        .Select(int.Parse)
+      var nextId = existingIds
+        .Select(id => int.TryParse(id, out var number) ? number : 0)
         .DefaultIfEmpty(0)
-        .Max();
+        .Max() + 1;
 
-      exercise.ExerciseId = (maxId + 1).ToString();
+      var exercise = new Exercise
+      {
+        ExerciseId = nextId.ToString(),
+        ExerciseName = request.ExerciseName,
+        ExerciseImage = request.ExerciseImage,
+        ExerciseType = request.ExerciseType,
+        MuscleGroup = request.MuscleGroup,
+        PrimaryMuscle = request.PrimaryMuscle,
+        WeightCalculationType = request.WeightCalculationType,
+        SplitExercises = new List<SplitExercise>()
+      };
+
       _context.Exercises.Add(exercise);
       await _context.SaveChangesAsync();
+      await _cacheService.RemoveAsync("Exercises");
 
-      await _cacheService.RemoveAsync(ExercisesCacheKey);
-
-      return CreatedAtAction(nameof(GetExercise), new { exerciseId = exercise.ExerciseId },exercise);
+      return Ok(exercise);
     }
 
-
     [HttpPut("{exerciseId}")]
-    public async Task<IActionResult> UpdateExercise(string exerciseId, Exercise exercise)
+    public async Task<IActionResult> UpdateExercise(string exerciseId, UpdateExerciseRequest request)
     {
-      if (exerciseId != exercise.ExerciseId)
-      {
-        return BadRequest(
-          "Exercise ID in URL and request body do not match.");
-      }
-
       var existingExercise = await _context.Exercises.FindAsync(exerciseId);
-
       if (existingExercise == null)
       {
         return NotFound();
       }
 
-      _context.Entry(existingExercise).CurrentValues.SetValues(exercise);
+      existingExercise.ExerciseName = request.ExerciseName;
+      existingExercise.ExerciseImage = request.ExerciseImage;
+      existingExercise.ExerciseType = request.ExerciseType;
+      existingExercise.MuscleGroup = request.MuscleGroup;
+      existingExercise.PrimaryMuscle = request.PrimaryMuscle;
+      existingExercise.WeightCalculationType = request.WeightCalculationType;
+
+      _context.Entry(existingExercise).State = EntityState.Modified;
+      _context.Entry(existingExercise);
+
       await _context.SaveChangesAsync();
-      await _cacheService.RemoveAsync(ExercisesCacheKey);
+      await _cacheService.RemoveAsync("Exercises");
 
       return NoContent();
     }

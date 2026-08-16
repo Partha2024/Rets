@@ -1,20 +1,10 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import {
-  WorkoutService,
-  workoutSession,
-} from '../../services/workoutSession.service';
+import { WorkoutService, workoutSession } from '../../services/workoutSession.service';
 import { OverlayEventDetail } from '@ionic/core';
-import {
-  PopoverController,
-  ToastController,
-  RefresherCustomEvent,
-  AlertController,
-  LoadingController,
-  MenuController,
-} from '@ionic/angular';
+import { PopoverController, ToastController, RefresherCustomEvent, AlertController, LoadingController, MenuController } from '@ionic/angular';
 import { DatePipe } from '@angular/common';
-import { exercises, WeightCalculationType } from '../../../assets/data/exercises.data';
+import { ExerciseService, Exercise, WeightCalculationType } from '../../services/exercise.service'; 
 
 interface DisplaySession {
   sessionId: number | undefined;
@@ -23,7 +13,7 @@ interface DisplaySession {
   totalVolume: number;
   totalSets: number;
   exercises: any[];
-  day: string; // Derived from startTime
+  day: string;
 }
 
 @Component({
@@ -61,7 +51,7 @@ export class HomePagePage implements OnInit {
     'Sunday',
   ];
 
-  exercises = exercises;
+  exercises: Exercise[] = [];
 
   constructor(
     private workoutService: WorkoutService,
@@ -70,10 +60,20 @@ export class HomePagePage implements OnInit {
     private loadingController: LoadingController,
     private menu: MenuController,
     private datePipe: DatePipe,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private exerciseService: ExerciseService,
   ) {}
 
   ngOnInit() {
+    this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        console.error('Error loading Exercises:', err);
+      },
+    });
     //fetching split data from db
     this.workoutService.getWorkoutSessions().subscribe({
       next: (data) => {

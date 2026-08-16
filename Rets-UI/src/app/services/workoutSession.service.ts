@@ -112,9 +112,8 @@ export class WorkoutService {
   }
 
   updateWorkoutSession(sessionId: number, payload: UpdateWorkoutSessionDto): Observable<any> {
-    return this.http.patch(
-      `${this.apiUrl}/updateWorkoutSession/${sessionId}`,
-      payload
+    return this.http.patch(`${this.apiUrl}/updateWorkoutSession/${sessionId}`,payload).pipe(
+      tap(() => { this.refreshWorkoutSessions(); })
     );
   }
 }

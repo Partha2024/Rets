@@ -1,9 +1,9 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { ExerciseLog, WorkoutService, workoutSession } from '../../services/workoutSession.service';
-import { exercises, Exercise } from '../../../assets/data/exercises.data';
+import { ExerciseService, Exercise } from '../../services/exercise.service'; 
 import { MuscleRegion } from './components/muscle-heatmap/muscle-heatmap.component';
 import { OverlayEventDetail } from '@ionic/core/dist/types/utils/overlays-interface';
 
@@ -74,10 +74,9 @@ export class WorkoutSessionDetailsPage implements OnInit {
   isLoading = true;
   loadError = '';
   currentSessionSplitId?: number;
+  exercises: Exercise[] = []; // Assuming you have a predefined list of exercises
 
-  private exerciseLookup = new Map<string, Exercise>(
-    exercises.map((exercise) => [exercise.exerciseId, exercise])
-  );
+  private exerciseLookup = new Map<string, Exercise>();
 
   constructor(
     private route: ActivatedRoute,
@@ -87,6 +86,8 @@ export class WorkoutSessionDetailsPage implements OnInit {
     private toastController: ToastController,
     private loadingController: LoadingController,
     private alertController: AlertController,
+    private exerciseService: ExerciseService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -99,7 +100,22 @@ export class WorkoutSessionDetailsPage implements OnInit {
       return;
     }
 
-    this.loadSession(this.sessionId);
+    this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+        this.exerciseLookup = new Map(
+          data.map((exercise) => [exercise.exerciseId, exercise])
+        );
+        this.loadSession(this.sessionId!);
+        console.log('Exercises loaded:', this.exercises);
+      },
+      error: (err) => {
+        console.error('Error loading Exercises:', err);
+        this.isLoading = false;
+      },
+    });
+
+    
   }
 
   goBack() {
@@ -120,6 +136,7 @@ export class WorkoutSessionDetailsPage implements OnInit {
 
         this.session = session;
         this.buildViewModel(session);
+        this.cdr.markForCheck();
       },
       error: async () => {
         this.loadError = 'Unable to load this session right now.';
@@ -155,8 +172,7 @@ export class WorkoutSessionDetailsPage implements OnInit {
       if (!groupMap.has(exerciseId)) {
         groupMap.set(exerciseId, {
           exerciseId,
-          exerciseName:
-            exerciseInfo?.exerciseName || log.exerciseName || 'Unknown Exercise',
+          exerciseName: exerciseInfo?.exerciseName || log.exerciseName || 'Unknown Exercise',
           exerciseImage: exerciseInfo?.exerciseImage || '',
           muscleGroup: exerciseInfo?.muscleGroup || '',
           primaryMuscle: exerciseInfo?.primaryMuscle || '',

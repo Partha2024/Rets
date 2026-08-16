@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Rets_API.Models
 {
@@ -11,6 +12,8 @@ namespace Rets_API.Models
     public required string ExerciseType  { get; set; }
     public required string MuscleGroup  { get; set; }
     public required string PrimaryMuscle { get; set; }
-    public required List<SplitExercise> SplitExercises { get; set; }
+    [Column("weightcalculationtype")]
+    public required WeightCalculationType WeightCalculationType { get; set; }
+    public List<SplitExercise> SplitExercises { get; set; } = new();
   }
 }

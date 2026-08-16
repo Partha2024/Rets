@@ -1,6 +1,6 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ModalController } from '@ionic/angular';
-import { exercises } from '../../../../assets/data/exercises.data';
+import { ExerciseService, Exercise } from '../../../services/exercise.service'; 
 
 @Component({
   selector: 'app-replace-exercise',
@@ -12,17 +12,26 @@ import { exercises } from '../../../../assets/data/exercises.data';
 
 export class ReplaceExerciseModal {
 
-  exercises = exercises;
+  exercises: Exercise[] = [];
 
   @Input() exerciseId?: string;
 
   name!: string;
   searchQuery = '';
 
-  constructor(private modalCtrl: ModalController) {}
+  constructor(private modalCtrl: ModalController, private exerciseService: ExerciseService, private cdr: ChangeDetectorRef,) {}
 
   ngOnInit() {
     this.removeExerciseById(this.exerciseId);
+      this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        console.error('Error loading Exercises:', err);
+      },
+    });
   }
 
   cancel() {

@@ -1,10 +1,9 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ItemReorderCustomEvent, LoadingController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
 import { Split, SplitExercise, SplitService } from '../../services/split.service';
 import { NavController, ToastController } from '@ionic/angular';
-import { DomSanitizer } from '@angular/platform-browser';
-import { exercises } from '../../../assets/data/exercises.data';
+import { ExerciseService, Exercise } from '../../services/exercise.service'; 
 
 @Component({
   selector: 'app-reorder-exercises',
@@ -20,16 +19,28 @@ export class ReorderExercisesPage implements OnInit {
     private navCtrl: NavController,
     private toastController: ToastController,
     private loadingController: LoadingController,
+    private exerciseService: ExerciseService,
+    private cdr: ChangeDetectorRef
   ) {}
 
-  exercises = exercises;
+  // exercises = exercises;
   splitId!: number;
   splitName: string = '';
   defaultDay!: string;
   selectedExerciseIds: Set<SplitExercise> = new Set();
   exerciseArray: string[] = [];
+  exercises: Exercise[] = [];
 
   ngOnInit() {
+    this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        console.error('Error loading Exercises:', err);
+      },
+    });
     //fetching split id from query params
     this.route.queryParams.subscribe((params) => {
       this.splitId = params['split_id'];

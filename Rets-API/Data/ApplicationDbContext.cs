@@ -18,6 +18,11 @@ namespace Rets_API.Data
     {
       base.OnModelCreating(modelBuilder);
 
+      modelBuilder.Entity<Exercise>()
+      .Property(e => e.WeightCalculationType)
+      .HasConversion<string>()
+      .HasColumnName("weightcalculationtype");
+
       modelBuilder.Entity<SplitExercise>()
         .HasKey(se => new { se.SplitId, se.ExerciseId });
 

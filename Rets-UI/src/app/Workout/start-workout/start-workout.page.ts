@@ -9,7 +9,7 @@ import { ReplaceExerciseModal } from './components/replace-exercise.component';
 import type { OverlayEventDetail } from '@ionic/core';
 import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip } from 'chart.js';
 import { workoutSession } from '../../services/workoutSession.service';
-import { exercises, Exercise } from '../../../assets/data/exercises.data';
+import { ExerciseService, Exercise } from '../../services/exercise.service'; 
 
 type ExerciseWithOrder = Exercise & { sortOrder: number };
 Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip );
@@ -33,8 +33,22 @@ type MetricType = 'volume' | 'maxWeight' | 'totalReps';
 
 export class StartWorkoutPage implements OnInit {
   @ViewChild('addExerciseModal') modal!: IonModal;
-  
 
+  constructor(
+    private navCtrl: NavController,
+    private route: ActivatedRoute,
+    private splitService: SplitService,
+    private toastController: ToastController,
+    private workoutService: WorkoutService,
+    private modalCtrl: ModalController,
+    private cdr: ChangeDetectorRef,
+    private loadingController: LoadingController,
+    private alertController: AlertController,
+    private platform: Platform,
+    private routerOutlet: IonRouterOutlet,
+    private exerciseService: ExerciseService,
+  ) {}
+  
   setInputs: {
     [exerciseId: string]: {
       weight?: number;
@@ -52,7 +66,7 @@ export class StartWorkoutPage implements OnInit {
     }[];
   } = {};
 
-  exercises: Exercise[] = exercises;
+  exercises: Exercise[] = [];
   isLoading: boolean = false;
 
   private chart?: Chart;
@@ -89,20 +103,6 @@ export class StartWorkoutPage implements OnInit {
       getValue: d => d.totalReps
     }
   };
-
-  constructor(
-    private navCtrl: NavController,
-    private route: ActivatedRoute,
-    private splitService: SplitService,
-    private toastController: ToastController,
-    private workoutService: WorkoutService,
-    private modalCtrl: ModalController,
-    private cdr: ChangeDetectorRef,
-    private loadingController: LoadingController,
-    private alertController: AlertController,
-    private platform: Platform,
-    private routerOutlet: IonRouterOutlet,
-  ) {}
 
   groupedSessions: any[] = [];
   splitId!: number;
@@ -152,6 +152,15 @@ export class StartWorkoutPage implements OnInit {
   }
 
   ngOnInit() {
+    this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        console.error('Error loading Exercises:', err);
+      },
+    });
     this.route.queryParams.subscribe((params) => {
       this.splitId = params['split_id'];
       if (this.splitId) {

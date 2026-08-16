@@ -1,47 +1,14 @@
-import {
-  Component,
-  OnInit,
-  AfterViewInit,
-  ViewChild,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Input,
-  ElementRef,
-} from '@angular/core';
-import {
-  NavController,
-  ToastController,
-  RefresherCustomEvent,
-  LoadingController,
-  AlertController,
-  Platform,
-  IonRouterOutlet,
-} from '@ionic/angular';
+import { Component, OnInit, AfterViewInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, Input, ElementRef } from '@angular/core';
+import { NavController, ToastController, RefresherCustomEvent, LoadingController, AlertController, Platform, IonRouterOutlet } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { SplitExercise, SplitService } from '../../services/split.service';
-import {
-  WorkoutService,
-  lastWorkoutSession,
-} from '../../services/workoutSession.service';
+import { WorkoutService, lastWorkoutSession } from '../../services/workoutSession.service';
 import { IonModal, ModalController } from '@ionic/angular';
-// import { ReplaceExerciseModal } from './components/replace-exercise.component';
+import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip } from 'chart.js';
+import { workoutSession, EditWorkoutSession } from '../../services/workoutSession.service';
+import { ExerciseService, Exercise } from '../../services/exercise.service'; 
 import type { OverlayEventDetail } from '@ionic/core';
-import {
-  Chart,
-  LineController,
-  LineElement,
-  PointElement,
-  LinearScale,
-  CategoryScale,
-  Filler,
-  Tooltip,
-} from 'chart.js';
-import {
-  workoutSession,
-  EditWorkoutSession,
-} from '../../services/workoutSession.service';
-import { exercises, Exercise } from '../../../assets/data/exercises.data';
 
 type ExerciseWithOrder = Exercise & { sortOrder: number };
 Chart.register(
@@ -91,62 +58,23 @@ export class EditWorkoutSessionPage implements OnInit {
     }[];
   } = {};
 
-  exercises: Exercise[] = exercises;
+  exercises: Exercise[] = [];
   isLoading: boolean = false;
 
-  private chart?: Chart;
   @ViewChild('volumeCanvas', { static: false }) volumeCanvas!: ElementRef;
-  private workoutSessionsData: workoutSession[] = [];
-  private viewInitialized = false;
   data: ExerciseSessionPoint[] = [];
   chronologicalData: ExerciseSessionPoint[] = [];
   selectedMetric: MetricType = 'volume';
 
-  private metricConfig: Record<
-    MetricType,
-    {
-      label: string;
-      color: string;
-      bgColor: string;
-      getValue: (d: ExerciseSessionPoint) => number;
-    }
-  > = {
-    volume: {
-      label: 'Volume',
-      color: '#3880ff',
-      bgColor: 'rgba(56,128,255,0.15)',
-      getValue: (d) => d.volume,
-    },
-    maxWeight: {
-      label: 'Max Weight',
-      color: '#3880ff',
-      bgColor: 'rgba(56,128,255,0.15)',
-      // color: '#2dd36f',
-      // bgColor: 'rgba(45,211,111,0.15)',
-      getValue: (d) => d.maxWeight,
-    },
-    totalReps: {
-      label: 'Total Reps',
-      color: '#3880ff',
-      bgColor: 'rgba(56,128,255,0.15)',
-      // color: '#ffc409',
-      // bgColor: 'rgba(255,196,9,0.15)',
-      getValue: (d) => d.totalReps,
-    },
-  };
-
   constructor(
     private navCtrl: NavController,
     private route: ActivatedRoute,
-    private splitService: SplitService,
     private toastController: ToastController,
     private workoutService: WorkoutService,
-    private modalCtrl: ModalController,
     private cdr: ChangeDetectorRef,
     private loadingController: LoadingController,
     private alertController: AlertController,
-    private platform: Platform,
-    private routerOutlet: IonRouterOutlet,
+    private exerciseService: ExerciseService,
   ) {}
 
   groupedSessions: any[] = [];
@@ -160,7 +88,6 @@ export class EditWorkoutSessionPage implements OnInit {
   searchQuery = '';
   selectionTimestamps: Map<string, number> = new Map();
   editSelectedExerciseIds: Set<string> = new Set();
-  private backButtonSubscription?: Subscription;
 
   // Cached derived data to avoid getter recomputation
   selectedExercises: ExerciseWithOrder[] = [];
@@ -198,6 +125,15 @@ export class EditWorkoutSessionPage implements OnInit {
   // }
 
   ngOnInit() {
+    this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        console.error('Error loading Exercises:', err);
+      },
+    });
     this.route.queryParams.subscribe((params) => {
       this.sessionId = params['session_id'];
       if (this.sessionId) {
@@ -417,11 +353,7 @@ export class EditWorkoutSessionPage implements OnInit {
 
     await loading.present();
 
-    this.workoutService
-      .updateWorkoutSession(this.sessionId, {
-        exerciseLogs: logs,
-      })
-      .subscribe({
+    this.workoutService.updateWorkoutSession(this.sessionId, {exerciseLogs: logs,}).subscribe({
         next: async () => {
           await loading.dismiss();
 

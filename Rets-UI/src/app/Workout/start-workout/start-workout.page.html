@@ -206,10 +206,7 @@
             </ion-toolbar>
           </ion-header>
           <ion-content [fullscreen]="true" class="">            
-            <ion-searchbar
-              [(ngModel)]="searchQuery"
-              placeholder="Search exercises"
-              debounce="200">
+            <ion-searchbar [(ngModel)]="searchQuery" placeholder="Search exercises"debounce="200">
             </ion-searchbar>
             <ion-list *ngIf="exercises.length > 0; else loading" id="add-new-exercise" >
               <ion-card *ngFor="let exercise of filteredExercises" class="mx-0 my-3">

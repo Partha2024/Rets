@@ -1,16 +1,8 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import {
-  NavController,
-  ToastController,
-  LoadingController,
-} from '@ionic/angular';
-import {
-  ExerciseService,
-  Exercise as ServiceExercise,
-} from '../../services/exercise.service'; 
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { NavController, ToastController, LoadingController } from '@ionic/angular';
+import { ExerciseService, Exercise } from '../../services/exercise.service'; 
 import { SplitService, Split, SplitExercise } from '../../services/split.service';
 import { ActivatedRoute } from '@angular/router';
-import { exercises } from '../../../assets/data/exercises.data';
 
 @Component({
   selector: 'app-create-split',
@@ -26,6 +18,7 @@ export class CreateSplitPage implements OnInit {
   defaultDay!: string;
   headerTitle: string = 'Create New Split';
   selectionTimestamps: Map<string, number> = new Map();
+  exercises: Exercise[] = [];
 
   split: Split = {
     splitName: '',
@@ -33,7 +26,6 @@ export class CreateSplitPage implements OnInit {
     exerciseIds: [],
   };
 
-  exercises = exercises;
   splitId!: number;
 
   constructor(
@@ -43,9 +35,20 @@ export class CreateSplitPage implements OnInit {
     private exerciseService: ExerciseService,
     private splitService: SplitService,
     private loadingController: LoadingController,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
+    this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        console.error('Error loading Exercises:', err);
+      },
+    });
+
     //fetching split id from query params
     this.route.queryParams.subscribe((params) => {
       this.splitId = params['split_id'];
