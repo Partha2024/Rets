@@ -309,6 +309,7 @@ export class StartWorkoutPage implements OnInit {
 
         this.workoutService.getWorkoutSessions().subscribe(value => {
           this.workoutSessionsData = value;
+          this.cdr.markForCheck();
         });
       }
     });
@@ -361,6 +362,8 @@ export class StartWorkoutPage implements OnInit {
         sortOrder: orderMap.get(ex.exerciseId) ?? 0,
       }))
       .sort((a, b) => a.sortOrder - b.sortOrder);
+
+      console.log('Recomputed selectedExercises:', this.selectedExercises);
   }
 
   // trackBy for ngFor
