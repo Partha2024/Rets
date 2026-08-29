@@ -363,7 +363,7 @@ export class StartWorkoutPage implements OnInit {
       }))
       .sort((a, b) => a.sortOrder - b.sortOrder);
 
-      console.log('Recomputed selectedExercises:', this.selectedExercises);
+      // console.log('Recomputed selectedExercises:', this.selectedExercises);
   }
 
   // trackBy for ngFor

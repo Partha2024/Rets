@@ -107,7 +107,7 @@ export class WorkoutSessionDetailsPage implements OnInit {
           data.map((exercise) => [exercise.exerciseId, exercise])
         );
         this.loadSession(this.sessionId!);
-        console.log('Exercises loaded:', this.exercises);
+        // console.log('Exercises loaded:', this.exercises);
       },
       error: (err) => {
         console.error('Error loading Exercises:', err);
@@ -385,12 +385,12 @@ export class WorkoutSessionDetailsPage implements OnInit {
   }
 
   deleteActionHandler( event: CustomEvent<OverlayEventDetail>) {
-    console.log('Action sheet dismissed with role:', event.detail.role);
+    // console.log('Action sheet dismissed with role:', event.detail.role);
     if (event.detail.role === 'destructive') {
-      console.log('Delete action confirmed for sessionId:', this.session?.sessionId);
+      // console.log('Delete action confirmed for sessionId:', this.session?.sessionId);
       this.presentDeleteAlert(event, this.session?.sessionId);
     }else if (event.detail.role === 'edit') {
-      console.log('Edit action confirmed for sessionId:', this.session?.sessionId);
+      // console.log('Edit action confirmed for sessionId:', this.session?.sessionId);
       this.router.navigate(['/edit-workout-session'], {
         // queryParams: { split_id: this.currentSessionSplitId },
         queryParams: { session_id: this.session?.sessionId },
@@ -423,14 +423,14 @@ export class WorkoutSessionDetailsPage implements OnInit {
       text: 'Cancel',
       role: 'cancel',
       handler: () => {
-        console.log('Alert canceled');
+        // console.log('Alert canceled');
       },
     },
     {
       text: 'OK',
       role: 'confirm',
       handler: () => {
-        console.log('Alert confirmed');
+        // console.log('Alert confirmed');
       },
     },
   ];

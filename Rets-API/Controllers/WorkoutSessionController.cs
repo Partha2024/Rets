@@ -299,8 +299,9 @@ namespace Rets_API.Controllers
 
           var requestedLogs = sessionDto.ExerciseLogs;
 
-          // Validate ExerciseIds
-          var exerciseIds = requestedLogs
+          // Validate only newly added exercises
+          var newExerciseIds = requestedLogs
+              .Where(log => !log.LogId.HasValue)
               .Where(log => !string.IsNullOrEmpty(log.ExerciseId))
               .Select(log => log.ExerciseId!)
               .Distinct()
@@ -309,21 +310,21 @@ namespace Rets_API.Controllers
           var validSplitExercises = await _context.SplitExercises
               .Where(se =>
                   se.SplitId == workoutSession.SplitId &&
-                  exerciseIds.Contains(se.ExerciseId))
+                  newExerciseIds.Contains(se.ExerciseId))
               .Select(se => se.ExerciseId)
               .ToListAsync();
 
-          var invalidExerciseIds = exerciseIds
+          var invalidExerciseIds = newExerciseIds
               .Except(validSplitExercises)
               .ToList();
 
           if (invalidExerciseIds.Any())
           {
-            return BadRequest(new
-            {
-              message = "One or more exercises do not belong to this workout split.",
-              exerciseIds = invalidExerciseIds
-            });
+              return BadRequest(new
+              {
+                  message = "One or more newly added exercises do not belong to this workout split.",
+                  exerciseIds = invalidExerciseIds
+              });
           }
 
           // Validate LogIds

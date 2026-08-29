@@ -82,16 +82,16 @@ export class ExerciseDetailsPage implements OnInit {
   }
 
   handleExerciseClick(id: string){
-    console.log("clicked ", id);
+    // console.log("clicked ", id);
   }
 
   cancel() {
-    console.log("clicked back");
+    // console.log("clicked back");
     return this.modalCtrl.dismiss(null, 'cancel');
   }
   
   confirm() {
-    console.log("clicked confirm");
+    // console.log("clicked confirm");
     return this.modalCtrl.dismiss(null, 'confirm');
     // this.modal.dismiss(null, 'confirm');
   }

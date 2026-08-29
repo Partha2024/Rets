@@ -155,7 +155,7 @@ export class HomePagePage implements OnInit {
   }
 
   applyFilter(type: 'all' | 'split' | 'day', value: string = '') {
-    console.log("apply filter called");
+    // console.log("apply filter called");
     this.filterType = type;
     if (type === 'split') {
       this.selectedSplitFilter = value;

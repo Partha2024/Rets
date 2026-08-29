@@ -20,7 +20,7 @@ export class ProfilePagePage implements OnInit {
   isClearingCache = false;
 
   currentMonthDate: Date = new Date();
-  weekdays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   calendarDays: { date: number | null, level: number }[] = [];
   workoutSessions: workoutSession[] = [];
   isLoading = false;
@@ -90,7 +90,7 @@ export class ProfilePagePage implements OnInit {
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
     // Fill empty padding days before the 1st of the month
-    for (let i = 0; i < firstDayIndex; i++) {
+    for (let i = 1; i < firstDayIndex; i++) {
       this.calendarDays.push({ date: null, level: 0 });
     }
 
@@ -145,7 +145,7 @@ export class ProfilePagePage implements OnInit {
   }
 
   openExercisePage(){
-    console.log("navigating to exercise page")
+    // console.log("navigating to exercise page")
     this.router.navigateByUrl('/exercise-details');
   }
 }

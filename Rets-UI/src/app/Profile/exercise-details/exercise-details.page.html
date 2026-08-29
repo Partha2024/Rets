@@ -140,12 +140,63 @@
               </ion-segment-content> -->
               <ion-segment-content id="edit" class="">
                 <div class="container flex flex-col" style="height: 80vh; justify-content: space-between;">
-                  <div class="input-wrapper">
+                  <!-- <div class="input-wrapper">
                     <ion-input color="danger" label="Exercise Name" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.exerciseName"></ion-input>
                     <ion-input label="Muscle Group" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.muscleGroup"></ion-input>
                     <ion-input label="Primary Muscle" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.primaryMuscle"></ion-input>
                     <ion-input label="Exercise Type" labelPlacement="stacked" placeholder="Enter text" [(ngModel)]="editableExercise.exerciseType"></ion-input>
                     <ion-select label="Calculation Type" label-placement="stacked" [(ngModel)]="editableExercise.weightCalculationType">
+                      <ion-select-option value="PER_SIDE_BARBELL">PER_SIDE_BARBELL</ion-select-option>
+                      <ion-select-option value="PER_HAND_DUMBBELL">PER_HAND_DUMBBELL</ion-select-option>
+                      <ion-select-option value="MACHINE_STACK">MACHINE_STACK</ion-select-option>
+                      <ion-select-option value="REPS_ONLY">REPS_ONLY</ion-select-option>
+                      <ion-select-option value="TIME_HOLD">TIME_HOLD</ion-select-option>
+                    </ion-select>
+                  </div> -->
+                  <div class="input-wrapper">
+                    <ion-input color="danger" label="Exercise Name" labelPlacement="stacked" placeholder="Enter Exercise Name" [(ngModel)]="editableExercise.exerciseName"></ion-input>
+                    <ion-select label="Muscle Group" placeholder="Select Muscle Group" label-placement="stacked" [(ngModel)]="editableExercise.muscleGroup">
+                      <ion-select-option value="Chest">Chest</ion-select-option>
+                      <ion-select-option value="Shoulders">Shoulders</ion-select-option>
+                      <ion-select-option value="Back">Back</ion-select-option>
+                      <ion-select-option value="Forearms">Forearms</ion-select-option>
+                      <ion-select-option value="Biceps">Biceps</ion-select-option>
+                      <ion-select-option value="Triceps">Triceps</ion-select-option>
+                      <ion-select-option value="Core">Core</ion-select-option>
+                      <ion-select-option value="Legs">Legs</ion-select-option>
+                      <ion-select-option value="Other">Other</ion-select-option>
+                    </ion-select>	
+                    <ion-select label="Primary Muscle" placeholder="Select Primary Muscle" label-placement="stacked" [(ngModel)]="editableExercise.primaryMuscle">
+                      <ion-select-option value="Upper Chest">Upper Chest</ion-select-option>
+                      <ion-select-option value="Mid Chest">Mid Chest</ion-select-option>
+                      <ion-select-option value="Lower Chest">Lower Chest</ion-select-option>
+                      <ion-select-option value="Front Delts (Anterior)">Front Delts (Anterior)</ion-select-option>
+                      <ion-select-option value="Side Delts (Lateral)">Side Delts (Lateral)</ion-select-option>
+                      <ion-select-option value="Rear Delts (Posterior)">Rear Delts (Posterior)</ion-select-option>
+                      <ion-select-option value="Lats (Latissimus Dorsi)">Lats (Latissimus Dorsi)</ion-select-option>
+                      <ion-select-option value="Traps (Trapezius)">Traps (Trapezius)</ion-select-option>
+                      <ion-select-option value="Rhomboids (Middle Back)">Rhomboids (Middle Back)</ion-select-option>
+                      <ion-select-option value="Forearms">Forearms</ion-select-option>
+                      <ion-select-option value="Biceps – Long Head">Biceps – Long Head</ion-select-option>
+                      <ion-select-option value="Biceps – Short Head">Biceps – Short Head</ion-select-option>
+                      <ion-select-option value="Brachialis">Brachialis</ion-select-option>
+                      <ion-select-option value="Triceps – Long Head">Triceps – Long Head</ion-select-option>
+                      <ion-select-option value="Triceps – Lateral Head">Triceps – Lateral Head</ion-select-option>
+                      <ion-select-option value="Triceps – Triceps Brachii">Triceps – Triceps Brachii</ion-select-option>
+                      <ion-select-option value="Abs (Rectus Abdominis)">Abs (Rectus Abdominis)</ion-select-option>
+                      <ion-select-option value="Quads">Quads</ion-select-option>
+                      <ion-select-option value="Hamstrings">Hamstrings</ion-select-option>
+                      <ion-select-option value="Calves - Soleus">Calves - Soleus</ion-select-option>
+                      <ion-select-option value="Calves - Gastrocnemius">Calves - Gastrocnemius</ion-select-option>
+                      <ion-select-option value="Other">Other</ion-select-option>
+                    </ion-select>	
+                    <ion-select label="Exercise Type" placeholder="Select Exercise Type" label-placement="stacked" [(ngModel)]="editableExercise.exerciseType">
+                      <ion-select-option value="Bodyweight Reps">Bodyweight Reps</ion-select-option>
+                      <ion-select-option value="Weighted Reps">Weighted Reps</ion-select-option>
+                      <ion-select-option value="Isolation Weight">Isolation Weight</ion-select-option>
+                      <ion-select-option value="Bodyweight Timed">Bodyweight Timed</ion-select-option>
+                    </ion-select>
+                    <ion-select label="Calculation Type" placeholder="Select Weight Calculation Type" label-placement="stacked" [(ngModel)]="editableExercise.weightCalculationType">
                       <ion-select-option value="PER_SIDE_BARBELL">PER_SIDE_BARBELL</ion-select-option>
                       <ion-select-option value="PER_HAND_DUMBBELL">PER_HAND_DUMBBELL</ion-select-option>
                       <ion-select-option value="MACHINE_STACK">MACHINE_STACK</ion-select-option>

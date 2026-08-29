@@ -347,9 +347,7 @@ export class EditWorkoutSessionPage implements OnInit {
       });
     });
 
-    console.log('PATCH payload:', {
-      ExerciseLogs: logs,
-    });
+    // console.log('PATCH payload:', {ExerciseLogs: logs,});
 
     await loading.present();
 
