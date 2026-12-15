@@ -5,6 +5,7 @@ using DotNetEnv;
 using StackExchange.Redis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,9 +20,17 @@ if (string.IsNullOrWhiteSpace(redisConnectionString))
 {
   throw new InvalidOperationException("Redis connection string is not configured.");
 }
-builder.Services.AddSingleton<IConnectionMultiplexer>(sp =>
+
+// builder.Services.AddSingleton<IConnectionMultiplexer>(sp =>
+// {
+//   return ConnectionMultiplexer.Connect(redisConnectionString);
+// });
+builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
 {
-  return ConnectionMultiplexer.Connect(redisConnectionString);
+  var options = ConfigurationOptions.Parse(redisConnectionString);
+  options.AbortOnConnectFail = false;   // keep retrying in the background
+  options.ConnectTimeout = 10000;
+  return ConnectionMultiplexer.Connect(options);
 });
 
 builder.Services.AddControllers()
@@ -52,17 +61,21 @@ builder.Services
 // Access the environment variables
 // string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? Environment.GetEnvironmentVariable("DATABASE_URL");
 string? connectionString = Environment.GetEnvironmentVariable("DATABASE_URL"); 
+if (string.IsNullOrWhiteSpace(connectionString))
+  throw new InvalidOperationException("DATABASE_URL is not configured.");
+
+var csb = new NpgsqlConnectionStringBuilder(connectionString)
+{
+  MaxPoolSize = 5,
+  ConnectionIdleLifetime = 60   // seconds
+};
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(connectionString, npgsqlOptions =>
-    {
-        npgsqlOptions.EnableRetryOnFailure();
-        npgsqlOptions.CommandTimeout(60);
-    })
-    .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
-);
-
-
+  options.UseNpgsql(csb.ConnectionString, npgsqlOptions =>
+  {
+    npgsqlOptions.EnableRetryOnFailure(maxRetryCount: 3, maxRetryDelay: TimeSpan.FromSeconds(5), errorCodesToAdd: null);
+    npgsqlOptions.CommandTimeout(60);
+  }).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 
 
 builder.Services.AddEndpointsApiExplorer();
@@ -104,6 +117,7 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 
 app.UseAuthorization();
 
+app.MapHealthEndpoints();
 app.MapControllers();
 
 app.Run();

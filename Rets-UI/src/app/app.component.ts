@@ -1,8 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { WaterReminder } from './services/water-reminder';
 
-
-
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
