@@ -6,6 +6,7 @@ using StackExchange.Redis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Npgsql;
+using Rets_API;
 
 var builder = WebApplication.CreateBuilder(args);
 
