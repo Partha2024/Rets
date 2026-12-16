@@ -5,6 +5,7 @@ import { OverlayEventDetail } from '@ionic/core';
 import { PopoverController, ToastController, RefresherCustomEvent, AlertController, LoadingController, MenuController } from '@ionic/angular';
 import { DatePipe } from '@angular/common';
 import { ExerciseService, Exercise, WeightCalculationType } from '../../services/exercise.service'; 
+import { forkJoin } from 'rxjs';
 
 interface DisplaySession {
   sessionId: number | undefined;
@@ -64,28 +65,45 @@ export class HomePagePage implements OnInit {
     private exerciseService: ExerciseService,
   ) {}
 
+  // ngOnInit() {
+  //   this.exerciseService.getExercises().subscribe({
+  //     next: (data) => {
+  //       this.exercises = data;
+  //       this.cdr.markForCheck();
+  //     },
+  //     error: (err) => {
+  //       console.error('Error loading Exercises:', err);
+  //     },
+  //   });
+  //   //fetching split data from db
+  //   this.workoutService.getWorkoutSessions().subscribe({
+  //     next: (data) => {
+  //       this.workoutSessions = data;
+  //       this.isLoading = false;
+  //       this.cdr.markForCheck();
+  //       this.processSessions();
+  //     },
+  //     error: (err) => {
+  //       this.isLoading = false;
+  //       this.cdr.markForCheck();
+  //       console.error('Error loading exercises:', err);
+  //     },
+  //   });
+  // }
+
   ngOnInit() {
-    this.exerciseService.getExercises().subscribe({
-      next: (data) => {
-        this.exercises = data;
-        this.cdr.markForCheck();
-      },
-      error: (err) => {
-        console.error('Error loading Exercises:', err);
-      },
-    });
-    //fetching split data from db
-    this.workoutService.getWorkoutSessions().subscribe({
-      next: (data) => {
-        this.workoutSessions = data;
+    forkJoin({ exercises: this.exerciseService.getExercises(), sessions: this.workoutService.getWorkoutSessions() }).subscribe({
+      next: ({ exercises, sessions }) => {
+        this.exercises = exercises;
+        this.workoutSessions = sessions;
         this.isLoading = false;
-        this.cdr.markForCheck();
         this.processSessions();
+        this.cdr.markForCheck();
       },
       error: (err) => {
         this.isLoading = false;
         this.cdr.markForCheck();
-        console.error('Error loading exercises:', err);
+        console.error('Error loading home data:', err);
       },
     });
   }

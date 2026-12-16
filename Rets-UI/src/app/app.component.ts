@@ -1,5 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { WaterReminder } from './services/water-reminder';
+import { WarmupService } from './services/warmup.service';
 
 @Component({
   selector: 'app-root',
@@ -9,5 +10,7 @@ import { WaterReminder } from './services/water-reminder';
   standalone: false,
 })
 export class AppComponent {
-  constructor( private WaterReminder: WaterReminder ) {}
+  constructor(private WaterReminder: WaterReminder, private warmup: WarmupService) {
+    this.warmup.start();
+  }
 }
